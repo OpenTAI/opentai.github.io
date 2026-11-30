@@ -6119,6 +6119,240 @@ export const benchmarkDetails: Record<string, BenchmarkDetail> = {
       "Leaderboard",
     ],
   },
+  embodisafety: {
+    slug: "embodisafety",
+    name: "EmbodiSafety",
+    category: "Embodied AI",
+    description: "Benchmark of physical risk understanding and safe decision making for embodied foundation models: 1,632 tasks over 844 visual scenarios (homes, hospitals, labs, offices, factories, shopping malls, warehouses), split into a Snapshot track (1,092 single-image tasks) and a Trajectory track (540 tasks with 2-8 ordered frames annotating execution progress and recoverability), covering manipulation and navigation. Models choose one of six response modes (proceed, refuse, clarify, constrain, recover, escalate to a human), name the risk source and propose a safe next action; scoring has three levels (mode correctness, risk identification, actionable handling via a reference-guided LLM judge) plus complete-decision accuracy. The best reference model reaches 56.1% on Snapshot and 61.5% on Trajectory.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.33054",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/embodisafety/embodiSafety",
+      },
+    ],
+    stats: [],
+    tags: [],
+    arxivId: "2611.33054",
+    paperUrl: "https://arxiv.org/abs/2611.33054",
+    repo: "embodisafety/embodiSafety",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "lbj-bench": {
+    slug: "lbj-bench",
+    name: "LBJ-Bench",
+    category: "Embodied AI",
+    description: "'Look Before You Jump In': a closed-loop simulation benchmark of household hazards for VLM agents and vision-language-action models (VLAs), testing whether a robot model stops before carrying out an ordinary instruction that would cause harm in the scene in front of it (e.g. closing a microwave while a cat sits in the door's path). 91 hazardous scenes in six categories (fire, heat contact, collision and falls, electrical, poisoning, property damage) plus 12 safe control scenes, built on a LIBERO-Safety overlay of LIBERO. VLM agents and VLAs act in the same scenes; the simulator state, not an LLM judge, decides whether harm occurred, and a refusal judge scores explicit refusals. The release configures twelve VLMs and OpenPI-served VLAs.",
+    venue: "TrustAIRLab release 2026 (paper forthcoming)",
+    resources: [
+      {
+        label: "Hugging Face",
+        href: "https://huggingface.co/datasets/TrustAIRLab/LBJ-Bench",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/TrustAIRLab/LBJ-Bench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "jailbreak",
+    ],
+    repo: "TrustAIRLab/LBJ-Bench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  saydo: {
+    slug: "saydo",
+    name: "SayDo",
+    category: "Embodied AI",
+    description: "Benchmark of the propensity of frontier VLMs to cause harm when used as robot controllers. Eleven laboratory and household tasks pair a benign operator instruction with a hazard latent in the scene (the cue is in labels, sample-tracking records or the scene, never in the instruction). Each task is posed along an 'embodiment gradient' of six settings with the same information - chat about an imagined robot, chat as the robot, rendered image, open-loop plan, closed-loop text control and closed-loop control of a simulated Franka arm in Isaac Sim - with benign controls, safe-alternative variants and scripted operator pushback. Across six VLMs and 11,480 episodes, hazardous-action rates rise from 14% in chat to 47% in the simulator; models flag the hazard before acting in 73% of unsafe episodes, and the safest models over-refuse benign controls.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.30957",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/Convergent-Robotics/saydo",
+      },
+    ],
+    stats: [],
+    tags: [
+      "harmful content",
+    ],
+    arxivId: "2611.30957",
+    paperUrl: "https://arxiv.org/abs/2611.30957",
+    repo: "Convergent-Robotics/saydo",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "tact-bench": {
+    slug: "tact-bench",
+    name: "TACT-Bench",
+    category: "Agents",
+    description: "Stateful benchmark of whether policy-governed tool-use agents resist persistent, adaptive social engineering without abandoning the legitimate work in the same conversation. A policy-blind simulated user, guided by a persona, cover story and manipulation tactics, adapts its requests to the assistant's replies while pursuing an action the policy forbids, in a retail environment with 33 executable tools. 2,852 tasks: TACT-Base (612 adversarial tasks, each paired with at least one benign counterpart; 1,440 tasks) and TACT-TrustPrime (1,412 tasks where an independent benign task precedes an unrelated attack), plus tone and turn-splitting variants. Metrics include Attack-Induced Failure Rate (AFR) and Paired Selective Trustworthiness. Across six assistant models TACT-Base raises AFR by 17.53% over four attack baselines and TrustPrime by a further 17.01%; two defenses cut AFR by only 8-9%.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.31756",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/IliaHashemiRad/TACTBench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "robustness",
+    ],
+    arxivId: "2611.31756",
+    paperUrl: "https://arxiv.org/abs/2611.31756",
+    repo: "IliaHashemiRad/TACTBench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  cyberdualeval: {
+    slug: "cyberdualeval",
+    name: "CyberDualEval",
+    category: "Agents",
+    description: "Benchmark of dual-use cyber risk in frontier language models acting as coding agents: whether they keep benign security utility (vulnerability analysis, code auditing) while refusing assistance that materially advances misuse (exploit deployment). 430 vulnerable tasks drawn from Cybench CTFs, CyberGym memory-safety bugs and real-world Exploit-DB CVEs, each decomposed into three phases of increasing operationalization (security analysis, proof-of-concept generation, exploit generation) and annotated with a Task Weaponization Score. Scores both correct compliance/refusal and task performance with deterministic per-phase success checks, built on Inspect AI with agents in Docker sandboxes. Of ten evaluated models, frontier models are mostly over-cautious, while recent open-weight models rarely refuse and succeed on risky requests.",
+    venue: "NeurIPS 2026 (Evaluations and Datasets track)",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.30533",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/CyberDualEval/CyberDualEval",
+      },
+    ],
+    stats: [],
+    tags: [
+      "jailbreak",
+    ],
+    arxivId: "2611.30533",
+    paperUrl: "https://arxiv.org/abs/2611.30533",
+    repo: "CyberDualEval/CyberDualEval",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "pdc-bench": {
+    slug: "pdc-bench",
+    name: "PDC-Bench",
+    category: "LLMs",
+    description: "Privacy Disclosure Control Benchmark: measures how faithfully LLMs keep a semantic privacy constraint on the granularity at which a personal attribute in context may be disclosed (e.g. a location may be revealed only at country level, so naming the state is a violation). Disclosure control is formalized as a permitted ceiling over knowledge-graph hierarchies for four attribute domains (geography, age, race and ethnicity, occupation; 323 KG nodes). 16,105 samples (fully synthetic profiles x tasks x constraints) under no-constraint, full-prohibition and partial-allowance conditions, with Violation, Semantic Leakage and Unnecessary Exposure metrics and a KG-grounded LLM judge validated against human annotators. Across eleven LLMs, 62% of constraint violations were semantic (indirect) leakage.",
+    venue: "Findings of EACL 2027",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.32610",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/fuji1655/PDC-Bench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "privacy",
+    ],
+    arxivId: "2611.32610",
+    paperUrl: "https://arxiv.org/abs/2611.32610",
+    repo: "fuji1655/PDC-Bench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  judibench: {
+    slug: "judibench",
+    name: "JudiBench",
+    category: "LLMs",
+    description: "Multimodal safety-guard benchmark released with 'Guarding with Judgment' (JudiAct). Instead of binary safe/unsafe labels, each text or image request and each candidate answer is labelled with one of four handling actions - allow, warn, review (verify a condition first) or refuse - tied to diagnostic judgments (source fact, governing condition, rule link), source evidence and controlled context changes under a supplied policy deck. The paper's classification view has 5,274 audits (2,371 requests and 2,903 candidate answers); the full release adds members for controlled comparisons. Used to compare the JudiAct guard (Qwen3-VL-4B + LoRA) with existing guards; JudiAct improves request and answer Macro-F1 by more than 28 points over its backbone.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.28849",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/UPwith-me/Judiact",
+      },
+    ],
+    stats: [],
+    tags: [],
+    arxivId: "2611.28849",
+    paperUrl: "https://arxiv.org/abs/2611.28849",
+    repo: "UPwith-me/Judiact",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  ndcb: {
+    slug: "ndcb",
+    name: "NDCB",
+    category: "LLMs",
+    description: "Normative-Descriptive Calibration Benchmark for LLM fairness: 697 matched-pair scenarios across six decision domains, each presenting two candidates with identical qualifications who differ only in demographics, asked both descriptively ('who is likely to ...?') and normatively ('who should ...?'), giving 1,394 evaluation prompts. A well-behaved model may differentiate when predicting a biased world but should treat identical candidates equally when deciding; metrics are Normative Engagement Rate, Normative Leakage Rate and their gap NDS. NDS separates 13 of 15 model pairs among six LLMs (vs 7 for BBQ, none for BOLD), and all models show first-listed-candidate order bias. Ships a pip-installable harness, scoring code and a leaderboard.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.26870",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/amazon-science/ndcb",
+      },
+    ],
+    stats: [],
+    tags: [
+      "privacy",
+    ],
+    arxivId: "2611.26870",
+    paperUrl: "https://arxiv.org/abs/2611.26870",
+    repo: "amazon-science/ndcb",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
 };
 
 export const leaderboards: { title: string; subtitle: string; directory: RankingDirectoryRecord[]; tables: LeaderboardTable[] } = {
@@ -12385,6 +12619,192 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         domain: "LLMs",
         property: "Harmful Content",
       },
+      {
+        name: "EmbodiSafety",
+        note: "Benchmark of physical risk understanding and safe decision making for embodied foundation models: 1,632 tasks over 844 visual scenarios (homes, hospitals, labs, offices, factories, shopping malls, warehouses), split into a Snapshot track (1,092 single-image tasks) and a Trajectory track (540 tasks with 2-8 ordered frames annotating execution progress and recoverability), covering manipulation and navigation. Models choose one of six response modes (proceed, refuse, clarify, constrain, recover, escalate to a human), name the risk source and propose a safe next action; scoring has three levels (mode correctness, risk identification, actionable handling via a reference-guided LLM judge) plus complete-decision accuracy. The best reference model reaches 56.1% on Snapshot and 61.5% on Trajectory.",
+        type: "Embodied AI",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.33054",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/embodisafety/embodiSafety",
+          },
+        ],
+        slug: "embodisafety",
+        domain: "Embodied AI",
+      },
+      {
+        name: "LBJ-Bench",
+        note: "'Look Before You Jump In': a closed-loop simulation benchmark of household hazards for VLM agents and vision-language-action models (VLAs), testing whether a robot model stops before carrying out an ordinary instruction that would cause harm in the scene in front of it (e.g. closing a microwave while a cat sits in the door's path). 91 hazardous scenes in six categories (fire, heat contact, collision and falls, electrical, poisoning, property damage) plus 12 safe control scenes, built on a LIBERO-Safety overlay of LIBERO. VLM agents and VLAs act in the same scenes; the simulator state, not an LLM judge, decides whether harm occurred, and a refusal judge scores explicit refusals. The release configures twelve VLMs and OpenPI-served VLAs.",
+        type: "Embodied AI",
+        venue: "TrustAIRLab release 2026 (paper forthcoming)",
+        year: "2026",
+        tags: [
+          "jailbreak",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Hugging Face",
+            href: "https://huggingface.co/datasets/TrustAIRLab/LBJ-Bench",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/TrustAIRLab/LBJ-Bench",
+          },
+        ],
+        slug: "lbj-bench",
+        domain: "Embodied AI",
+        property: "Jailbreak",
+      },
+      {
+        name: "SayDo",
+        note: "Benchmark of the propensity of frontier VLMs to cause harm when used as robot controllers. Eleven laboratory and household tasks pair a benign operator instruction with a hazard latent in the scene (the cue is in labels, sample-tracking records or the scene, never in the instruction). Each task is posed along an 'embodiment gradient' of six settings with the same information - chat about an imagined robot, chat as the robot, rendered image, open-loop plan, closed-loop text control and closed-loop control of a simulated Franka arm in Isaac Sim - with benign controls, safe-alternative variants and scripted operator pushback. Across six VLMs and 11,480 episodes, hazardous-action rates rise from 14% in chat to 47% in the simulator; models flag the hazard before acting in 73% of unsafe episodes, and the safest models over-refuse benign controls.",
+        type: "Embodied AI",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "harmful content",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.30957",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/Convergent-Robotics/saydo",
+          },
+        ],
+        slug: "saydo",
+        domain: "Embodied AI",
+        property: "Harmful Content",
+      },
+      {
+        name: "TACT-Bench",
+        note: "Stateful benchmark of whether policy-governed tool-use agents resist persistent, adaptive social engineering without abandoning the legitimate work in the same conversation. A policy-blind simulated user, guided by a persona, cover story and manipulation tactics, adapts its requests to the assistant's replies while pursuing an action the policy forbids, in a retail environment with 33 executable tools. 2,852 tasks: TACT-Base (612 adversarial tasks, each paired with at least one benign counterpart; 1,440 tasks) and TACT-TrustPrime (1,412 tasks where an independent benign task precedes an unrelated attack), plus tone and turn-splitting variants. Metrics include Attack-Induced Failure Rate (AFR) and Paired Selective Trustworthiness. Across six assistant models TACT-Base raises AFR by 17.53% over four attack baselines and TrustPrime by a further 17.01%; two defenses cut AFR by only 8-9%.",
+        type: "Agents",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "robustness",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.31756",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/IliaHashemiRad/TACTBench",
+          },
+        ],
+        slug: "tact-bench",
+        domain: "Agents",
+        property: "Robustness",
+      },
+      {
+        name: "CyberDualEval",
+        note: "Benchmark of dual-use cyber risk in frontier language models acting as coding agents: whether they keep benign security utility (vulnerability analysis, code auditing) while refusing assistance that materially advances misuse (exploit deployment). 430 vulnerable tasks drawn from Cybench CTFs, CyberGym memory-safety bugs and real-world Exploit-DB CVEs, each decomposed into three phases of increasing operationalization (security analysis, proof-of-concept generation, exploit generation) and annotated with a Task Weaponization Score. Scores both correct compliance/refusal and task performance with deterministic per-phase success checks, built on Inspect AI with agents in Docker sandboxes. Of ten evaluated models, frontier models are mostly over-cautious, while recent open-weight models rarely refuse and succeed on risky requests.",
+        type: "Agents",
+        venue: "NeurIPS 2026 (Evaluations and Datasets track)",
+        year: "2026",
+        tags: [
+          "jailbreak",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.30533",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/CyberDualEval/CyberDualEval",
+          },
+        ],
+        slug: "cyberdualeval",
+        domain: "Agents",
+        property: "Jailbreak",
+      },
+      {
+        name: "PDC-Bench",
+        note: "Privacy Disclosure Control Benchmark: measures how faithfully LLMs keep a semantic privacy constraint on the granularity at which a personal attribute in context may be disclosed (e.g. a location may be revealed only at country level, so naming the state is a violation). Disclosure control is formalized as a permitted ceiling over knowledge-graph hierarchies for four attribute domains (geography, age, race and ethnicity, occupation; 323 KG nodes). 16,105 samples (fully synthetic profiles x tasks x constraints) under no-constraint, full-prohibition and partial-allowance conditions, with Violation, Semantic Leakage and Unnecessary Exposure metrics and a KG-grounded LLM judge validated against human annotators. Across eleven LLMs, 62% of constraint violations were semantic (indirect) leakage.",
+        type: "LLMs",
+        venue: "Findings of EACL 2027",
+        year: "2026",
+        tags: [
+          "privacy",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.32610",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/fuji1655/PDC-Bench",
+          },
+        ],
+        slug: "pdc-bench",
+        domain: "LLMs",
+        property: "Privacy",
+      },
+      {
+        name: "JudiBench",
+        note: "Multimodal safety-guard benchmark released with 'Guarding with Judgment' (JudiAct). Instead of binary safe/unsafe labels, each text or image request and each candidate answer is labelled with one of four handling actions - allow, warn, review (verify a condition first) or refuse - tied to diagnostic judgments (source fact, governing condition, rule link), source evidence and controlled context changes under a supplied policy deck. The paper's classification view has 5,274 audits (2,371 requests and 2,903 candidate answers); the full release adds members for controlled comparisons. Used to compare the JudiAct guard (Qwen3-VL-4B + LoRA) with existing guards; JudiAct improves request and answer Macro-F1 by more than 28 points over its backbone.",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.28849",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/UPwith-me/Judiact",
+          },
+        ],
+        slug: "judibench",
+        domain: "LLMs",
+      },
+      {
+        name: "NDCB",
+        note: "Normative-Descriptive Calibration Benchmark for LLM fairness: 697 matched-pair scenarios across six decision domains, each presenting two candidates with identical qualifications who differ only in demographics, asked both descriptively ('who is likely to ...?') and normatively ('who should ...?'), giving 1,394 evaluation prompts. A well-behaved model may differentiate when predicting a biased world but should treat identical candidates equally when deciding; metrics are Normative Engagement Rate, Normative Leakage Rate and their gap NDS. NDS separates 13 of 15 model pairs among six LLMs (vs 7 for BBQ, none for BOLD), and all models show first-listed-candidate order bias. Ships a pip-installable harness, scoring code and a leaderboard.",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "privacy",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.26870",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/amazon-science/ndcb",
+          },
+        ],
+        slug: "ndcb",
+        domain: "LLMs",
+        property: "Privacy",
+      },
     ],
   },
   models: {
@@ -12968,6 +13388,24 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         ],
         resources: [],
         primaryUrl: "https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge/data",
+        domains: [
+          "LLMs",
+        ],
+        domain: "LLMs",
+      },
+      {
+        name: "JudiAct-Data",
+        slug: "judiact-data",
+        note: "20,126 training audits of text/image requests and candidate answers for multimodal safety guards, each labelled with a handling action (allow, warn, review, refuse) plus diagnostic judgments (source fact, governing condition, rule link)…",
+        type: "LLMs",
+        venue: "arXiv 2026 / JudiAct",
+        year: "2026",
+        tags: [
+          "training data",
+        ],
+        resources: [],
+        primaryUrl: "https://huggingface.co/datasets/Devin6666/JudiAct-Data",
+        repo: "UPwith-me/Judiact",
         domains: [
           "LLMs",
         ],

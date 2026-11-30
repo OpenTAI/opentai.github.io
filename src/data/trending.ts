@@ -157,6 +157,14 @@ export const trendingBenchmarkSlugs: readonly string[] = [
   "roborisk",
   "keti-humanoid-hri-safety-dataset",
   "lingsante-medguardbench",
+  "embodisafety",
+  "lbj-bench",
+  "saydo",
+  "tact-bench",
+  "cyberdualeval",
+  "pdc-bench",
+  "judibench",
+  "ndcb",
 ];
 
 export const trendingDatasetSlugs: readonly string[] = [
@@ -179,6 +187,7 @@ export const trendingDatasetSlugs: readonly string[] = [
   "homesafe",
   "hsol",
   "jigsaw-toxic-comment-classification",
+  "judiact-data",
   "llavaguard-dataset",
   "llm-lat-harmful-dataset",
   "mm-safetybench",

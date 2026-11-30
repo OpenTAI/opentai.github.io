@@ -2166,6 +2166,22 @@
       "size": "1,551,799 wildguard train prompts (plus SFT/DPO configs; 368,820 + 251,886 test prompts)",
       "summary": "Template-based multilingual safety-alignment data in 60 languages: English harmful seed prompts are converted into slot templates, translated and refilled with translated harmful, culturally localized harmful and benign minimal-pair entities, with SFT and DPO configs for refusal training and over-refusal control.",
       "summarySourceUrl": "https://huggingface.co/datasets/swiss-ai/MSafeTemp"
+    },
+    {
+      "name": "JudiAct-Data",
+      "domain": "LLMs",
+      "year": "2026",
+      "venue": "arXiv 2026 / JudiAct",
+      "paperUrl": "https://arxiv.org/abs/2611.28849",
+      "githubUrl": "https://github.com/UPwith-me/Judiact",
+      "dataUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data",
+      "sourceUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data",
+      "trainingEvidence": "Official HF Devin6666/JudiAct-Data ships data/train.jsonl (20,126 training audits) and data/validation.jsonl plus auxiliary native text/image training files; arXiv:2611.28849 abstract describes 'a corpus of 20,126 training audits and the JudiBench benchmark' and trains the JudiAct guard (Qwen3-VL-4B) with SFT then audit-feedback RL on it; the GitHub repo's docs/reproduction.md documents the trainer's input bundle.",
+      "linkVerificationEvidenceUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data",
+      "linkVerificationReason": "HF Devin6666/JudiAct-Data resolves (public with automatic click-through gating, CC BY-4.0) with train / validation splits and auxiliary training files; GitHub UPwith-me/Judiact (Apache-2.0 code; train_sft/train_rl CLIs) and arXiv:2611.28849 resolve. Distinct from the held-out JudiBench test set in a separate HF repo (listed as Benchmark). Upstream source datasets keep their own terms. Dual-listed from issue #203.",
+      "size": "20,126 train audits + validation split (plus auxiliary text/image training data)",
+      "summary": "20,126 training audits of text/image requests and candidate answers for multimodal safety guards, each labelled with a handling action (allow, warn, review, refuse) plus diagnostic judgments (source fact, governing condition, rule link) and source evidence against a policy deck, with a validation split, released for SFT and RL training of the JudiAct guard.",
+      "summarySourceUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data"
     }
   ]
 }

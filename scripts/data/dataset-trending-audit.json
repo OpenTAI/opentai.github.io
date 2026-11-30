@@ -503,6 +503,16 @@
         "https://huggingface.co/datasets/swiss-ai/MSafeTemp"
       ],
       "reviewedAt": "2026-11-02"
+    },
+    {
+      "slug": "judiact-data",
+      "name": "JudiAct-Data",
+      "status": "keep",
+      "reason": "Multimodal safety-guard training audits labelled with graded handling actions and diagnostic judgments for training guard models.",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/Devin6666/JudiAct-Data"
+      ],
+      "reviewedAt": "2026-11-30"
     }
   ]
 }
