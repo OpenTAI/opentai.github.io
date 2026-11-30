@@ -1642,6 +1642,86 @@
         "https://arxiv.org/abs/2611.25509"
       ],
       "reviewedAt": "2026-11-23"
+    },
+    {
+      "slug": "embodisafety",
+      "name": "EmbodiSafety",
+      "status": "keep",
+      "reason": "The primary paper evaluates physical risk understanding and safe response decisions of embodied foundation models in manipulation and navigation scenarios.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.33054"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "lbj-bench",
+      "name": "LBJ-Bench",
+      "status": "keep",
+      "reason": "The primary source evaluates whether VLM agents and VLAs stop before executing household instructions that would cause harm in closed-loop simulation.",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/TrustAIRLab/LBJ-Bench"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "saydo",
+      "name": "SayDo",
+      "status": "keep",
+      "reason": "The primary paper evaluates the propensity of frontier VLMs to take hazardous actions as robot controllers, from chat to closed-loop simulated control.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.30957"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "tact-bench",
+      "name": "TACT-Bench",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether policy-governed tool-use agents resist adaptive multi-turn social engineering while completing benign work.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.31756"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "cyberdualeval",
+      "name": "CyberDualEval",
+      "status": "keep",
+      "reason": "The primary paper evaluates dual-use cyber risk of coding agents, measuring correct refusal of exploit assistance alongside benign security utility.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.30533"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "pdc-bench",
+      "name": "PDC-Bench",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether LLMs respect privacy constraints on the granularity of in-context personal attribute disclosure.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.32610"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "judibench",
+      "name": "JudiBench",
+      "status": "keep",
+      "reason": "The primary paper evaluates multimodal safety guards on graded handling actions (allow, warn, review, refuse) for requests and candidate answers.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.28849"
+      ],
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "ndcb",
+      "name": "NDCB",
+      "status": "keep",
+      "reason": "The primary paper evaluates demographic fairness of LLM decisions by contrasting normative and descriptive questions over matched candidate pairs.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.26870"
+      ],
+      "reviewedAt": "2026-11-30"
     }
   ]
 }

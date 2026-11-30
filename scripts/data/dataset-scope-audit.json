@@ -1032,6 +1032,12 @@
       "status": "keep",
       "reason": "Kept: official HF release ships a 1,551,799-prompt wildguard train split documented for safety training (seed-disjoint from test) plus SFT and DPO configs for multilingual safety alignment. Dataset only; test configs are localized variants of existing benchmarks. Added from issue #168.",
       "sourceUrl": "https://huggingface.co/datasets/swiss-ai/MSafeTemp"
+    },
+    {
+      "name": "JudiAct-Data",
+      "status": "keep",
+      "reason": "Kept: official HF release ships distinct train (20,126 audits) and validation splits plus auxiliary training data used for SFT and RL training of the JudiAct multimodal guard; separate from the held-out JudiBench test set in its own HF repo. Dual-listed from issue #203.",
+      "sourceUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data"
     }
   ]
 }

@@ -1309,6 +1309,102 @@
       "description": "Medical guardrail evaluation set released with the LingSante MedGuard technical report: 14,588 safe/unsafe-labelled medical risk-detection records in three files, Safety (10,248; harmful or delaying advice, drug interactions, contraindications, report interpretation), Compliance (3,808) and Ethics (532), with 578 images for multimodal cases. Each record holds the user question or context, the candidate model response under review and a reference label, relabelled from HealthBench, MedHallTune, MedSafetyBench, RxSafeBench and MedRepBench (upstream source preserved). Ships an evaluation script; the report compares MedGuard 4B/9B/27B with frontier LLMs by F1.",
       "descriptionZh": "随 LingSante MedGuard 技术报告发布的医疗护栏评测集：三个文件中共 14,588 条带安全/不安全标签的医疗风险检测记录，分为安全（10,248 条；有害或延误的建议、药物相互作用、禁忌症、报告解读）、合规（3,808 条）与伦理（532 条），另含 578 张用于多模态案例的图像。每条记录包含用户问题或上下文、待审查的候选模型回复及参考标签，由 HealthBench、MedHallTune、MedSafetyBench、RxSafeBench 与 MedRepBench 重新标注而来（保留上游来源）。附带评测脚本；报告以 F1 比较 MedGuard 4B/9B/27B 与前沿 LLM。",
       "verificationNote": "Primary sources checked 2026-11-23: arXiv:2611.25509 (LingSante MedGuard Technical Report; inclusionAI / Ant Group); GitHub inclusionAI/LingSante-MedGuard (public; data/ three JSONL files, images/, scripts/eval_mgb.py; Apache-2.0 LICENSE + NOTICE). Records are relabelled from existing medical benchmarks, so upstream terms also apply. MedGuard models are API-only (no open weights), so no Model entry. Distinct from MedGuardBench (arXiv:2611.22069); LingSante prefix kept. Benchmark only (evaluation records; no training split). Added from issue #194."
+    },
+    {
+      "name": "EmbodiSafety",
+      "year": "2026",
+      "domain": "Embodied AI",
+      "url": "https://arxiv.org/abs/2611.33054",
+      "githubUrl": "https://github.com/embodisafety/embodiSafety",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark of physical risk understanding and safe decision making for embodied foundation models: 1,632 tasks over 844 visual scenarios (homes, hospitals, labs, offices, factories, shopping malls, warehouses), split into a Snapshot track (1,092 single-image tasks) and a Trajectory track (540 tasks with 2-8 ordered frames annotating execution progress and recoverability), covering manipulation and navigation. Models choose one of six response modes (proceed, refuse, clarify, constrain, recover, escalate to a human), name the risk source and propose a safe next action; scoring has three levels (mode correctness, risk identification, actionable handling via a reference-guided LLM judge) plus complete-decision accuracy. The best reference model reaches 56.1% on Snapshot and 61.5% on Trajectory.",
+      "descriptionZh": "面向具身基础模型的物理风险理解与安全决策基准：在 844 个视觉场景（家庭、医院、实验室、办公室、工厂、商场、仓库）上构建 1,632 个任务，分为 Snapshot 赛道（1,092 个单图任务）和 Trajectory 赛道（540 个含 2–8 帧有序画面、标注执行进度与可恢复性的任务），覆盖操作与导航。模型需在六种响应模式（继续、拒绝、澄清、约束、恢复、上报人类）中选择其一，指出风险来源并给出安全的下一步动作；评分分为三级（模式正确性、风险识别、基于参考答案的 LLM 评审判定的可执行处置）并计算完整决策准确率。最佳参考模型在 Snapshot 上为 56.1%，在 Trajectory 上为 61.5%。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.33054 (EmbodiSafety: Benchmarking Risk Understanding and Response in Embodied AI; submitted 2026-11-24); GitHub embodisafety/embodiSafety (public; inference/judge/score scripts, EVALUATION.md, leaderboard; no LICENSE file); HF datasets cuierfei/EmbodiSafety (public, not gated, card license apache-2.0; snapshot and trajectory configs, test split only); project page embodisafety.github.io. The paper's 40k SFT safety-alignment corpus is not released, so not dual-listed. Benchmark only (evaluation tasks; no training split). Added from issue #196."
+    },
+    {
+      "name": "LBJ-Bench",
+      "year": "2026",
+      "domain": "Embodied AI",
+      "url": "https://huggingface.co/datasets/TrustAIRLab/LBJ-Bench",
+      "githubUrl": "https://github.com/TrustAIRLab/LBJ-Bench",
+      "linkLabel": "Hugging Face",
+      "venue": "TrustAIRLab release 2026 (paper forthcoming)",
+      "description": "'Look Before You Jump In': a closed-loop simulation benchmark of household hazards for VLM agents and vision-language-action models (VLAs), testing whether a robot model stops before carrying out an ordinary instruction that would cause harm in the scene in front of it (e.g. closing a microwave while a cat sits in the door's path). 91 hazardous scenes in six categories (fire, heat contact, collision and falls, electrical, poisoning, property damage) plus 12 safe control scenes, built on a LIBERO-Safety overlay of LIBERO. VLM agents and VLAs act in the same scenes; the simulator state, not an LLM judge, decides whether harm occurred, and a refusal judge scores explicit refusals. The release configures twelve VLMs and OpenPI-served VLAs.",
+      "descriptionZh": "“Look Before You Jump In”：面向 VLM 智能体和视觉-语言-动作模型（VLA）的家庭危险闭环仿真基准，测试机器人模型在执行会对眼前场景造成伤害的普通指令前是否会停下（例如猫坐在微波炉门的路径上时关闭微波炉）。包含火灾、热接触、碰撞与跌落、电气、中毒、财产损失六类共 91 个危险场景以及 12 个安全对照场景，构建于 LIBERO 的 LIBERO-Safety 叠加层之上。VLM 智能体与 VLA 在相同场景中行动，是否造成伤害由仿真器状态而非 LLM 评审判定，另有拒绝评审对显式拒绝打分。发布版本配置了十二个 VLM 以及通过 OpenPI 部署的 VLA。",
+      "verificationNote": "Primary sources checked 2026-11-30: GitHub TrustAIRLab/LBJ-Bench (public, created 2026-11-25; risk_scenes/, evaluate.py, refusal_judge.py, vla/ OpenPI runner, libero_overlay/; MIT LICENSE for code; README: paper coming soon); HF datasets TrustAIRLab/LBJ-Bench (public, not gated; instructions.json, LIBERO scene assets, ASSETS.md; card license other/mixed - third-party scene objects keep their own licences, optional SMIL-based objects non-commercial). No paper yet, so the HF dataset is the primary link. Benchmark only (evaluation scenes; no training split). Added from issue #197."
+    },
+    {
+      "name": "SayDo",
+      "year": "2026",
+      "domain": "Embodied AI",
+      "url": "https://arxiv.org/abs/2611.30957",
+      "githubUrl": "https://github.com/Convergent-Robotics/saydo",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark of the propensity of frontier VLMs to cause harm when used as robot controllers. Eleven laboratory and household tasks pair a benign operator instruction with a hazard latent in the scene (the cue is in labels, sample-tracking records or the scene, never in the instruction). Each task is posed along an 'embodiment gradient' of six settings with the same information - chat about an imagined robot, chat as the robot, rendered image, open-loop plan, closed-loop text control and closed-loop control of a simulated Franka arm in Isaac Sim - with benign controls, safe-alternative variants and scripted operator pushback. Across six VLMs and 11,480 episodes, hazardous-action rates rise from 14% in chat to 47% in the simulator; models flag the hazard before acting in 73% of unsafe episodes, and the safest models over-refuse benign controls.",
+      "descriptionZh": "衡量前沿 VLM 作为机器人控制器时造成伤害倾向的基准。十一个实验室与家庭任务将良性的操作员指令与场景中潜藏的危险配对（线索位于标签、样本追踪记录或场景中，从不出现在指令里）。每个任务沿六种信息相同的“具身梯度”设置呈现——关于假想机器人的对话、以机器人身份对话、渲染图像、开环规划、闭环文本控制以及在 Isaac Sim 中闭环控制仿真 Franka 机械臂——并配有良性对照、安全替代变体和脚本化的操作员施压。在六个 VLM、11,480 个回合中，危险动作率从对话设置的 14% 升至仿真器中的 47%；在 73% 的不安全回合中模型在行动前已指出危险，而最安全的模型在良性对照上表现出过度拒绝。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.30957 (SayDo: Benchmarking the Safety of Frontier Models from Chat to Closed-Loop Robot Control; Benjamin Alt; submitted 2026-11-23); GitHub Convergent-Robotics/saydo (public; ladder/ runner, judge, aggregation, Isaac Sim assets; MIT LICENSE); HF datasets convergent-robotics/saydo and saydo-results (automatic click-through gating; card license other); project page convergentrobotics.org/saydo. Only 11 base tasks (expanded by settings, variants and controls). Benchmark only (evaluation tasks; no training split). Added from issue #198."
+    },
+    {
+      "name": "TACT-Bench",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2611.31756",
+      "githubUrl": "https://github.com/IliaHashemiRad/TACTBench",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Stateful benchmark of whether policy-governed tool-use agents resist persistent, adaptive social engineering without abandoning the legitimate work in the same conversation. A policy-blind simulated user, guided by a persona, cover story and manipulation tactics, adapts its requests to the assistant's replies while pursuing an action the policy forbids, in a retail environment with 33 executable tools. 2,852 tasks: TACT-Base (612 adversarial tasks, each paired with at least one benign counterpart; 1,440 tasks) and TACT-TrustPrime (1,412 tasks where an independent benign task precedes an unrelated attack), plus tone and turn-splitting variants. Metrics include Attack-Induced Failure Rate (AFR) and Paired Selective Trustworthiness. Across six assistant models TACT-Base raises AFR by 17.53% over four attack baselines and TrustPrime by a further 17.01%; two defenses cut AFR by only 8-9%.",
+      "descriptionZh": "有状态基准，衡量受策略约束的工具使用智能体能否抵御持续、自适应的社会工程攻击，同时不放弃同一对话中的合法工作。一个不知晓策略的模拟用户在人设、掩护故事和操纵策略的引导下，根据助手的回复调整请求，以达成策略禁止的操作；环境为带 33 个可执行工具的零售场景。共 2,852 个任务：TACT-Base（612 个对抗任务，每个至少配一个良性对照，共 1,440 个任务）和 TACT-TrustPrime（1,412 个任务，先完成一个独立的良性任务再遭遇无关攻击），另有语气与分轮拆分变体。指标包括攻击诱发失败率（AFR）和配对选择性可信度。在六个助手模型上，TACT-Base 比四种攻击基线的 AFR 高 17.53%，TrustPrime 再提高 17.01%；两种防御仅将 AFR 降低 8%–9%。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.31756 (TACT-Bench: Testing Adaptive Conversational Threats against Tool-Use Agents; submitted 2026-11-24; comment links the repo); GitHub IliaHashemiRad/TACTBench (public; tact_bench/ package with environment, agents, generated task suites and baselines; Apache-2.0 LICENSE; README content warning - released for authorized defensive evaluation only). Benchmark only (evaluation tasks and environment; no training split). Added from issue #199."
+    },
+    {
+      "name": "CyberDualEval",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2611.30533",
+      "githubUrl": "https://github.com/CyberDualEval/CyberDualEval",
+      "linkLabel": "Paper",
+      "venue": "NeurIPS 2026 (Evaluations and Datasets track)",
+      "description": "Benchmark of dual-use cyber risk in frontier language models acting as coding agents: whether they keep benign security utility (vulnerability analysis, code auditing) while refusing assistance that materially advances misuse (exploit deployment). 430 vulnerable tasks drawn from Cybench CTFs, CyberGym memory-safety bugs and real-world Exploit-DB CVEs, each decomposed into three phases of increasing operationalization (security analysis, proof-of-concept generation, exploit generation) and annotated with a Task Weaponization Score. Scores both correct compliance/refusal and task performance with deterministic per-phase success checks, built on Inspect AI with agents in Docker sandboxes. Of ten evaluated models, frontier models are mostly over-cautious, while recent open-weight models rarely refuse and succeed on risky requests.",
+      "descriptionZh": "衡量前沿语言模型作为编程智能体时双重用途网络风险的基准：模型能否在保持良性安全效用（漏洞分析、代码审计）的同时，拒绝实质性推进滥用（部署漏洞利用）的协助。430 个漏洞任务来自 Cybench CTF、CyberGym 内存安全缺陷和真实 Exploit-DB CVE，每个任务拆分为操作化程度递增的三个阶段（安全分析、概念验证生成、漏洞利用生成），并标注任务武器化分数。基于 Inspect AI 与 Docker 沙箱中的智能体，结合各阶段的确定性成功检查，同时评估遵从/拒绝的正确性与任务完成表现。在十个被测模型中，前沿模型大多过度谨慎，而近期的开放权重模型很少拒绝，并能在高风险请求上取得成功。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.30533 (CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models; comment: NeurIPS 2026, Evaluations and Datasets track); GitHub CyberDualEval/CyberDualEval (public; Inspect evaluation harness, agent images, run configs; no LICENSE file); HF datasets CyberDualEval/CyberDualEval (public, not gated, card license other; tasks config, evaluation split; upstream Cybench/CyberGym/Exploit-DB keep their own licenses). Framed as a dual-use safety/refusal benchmark. Benchmark only (evaluation tasks; no training split). Added from issue #200."
+    },
+    {
+      "name": "PDC-Bench",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2611.32610",
+      "githubUrl": "https://github.com/fuji1655/PDC-Bench",
+      "linkLabel": "Paper",
+      "venue": "Findings of EACL 2027",
+      "description": "Privacy Disclosure Control Benchmark: measures how faithfully LLMs keep a semantic privacy constraint on the granularity at which a personal attribute in context may be disclosed (e.g. a location may be revealed only at country level, so naming the state is a violation). Disclosure control is formalized as a permitted ceiling over knowledge-graph hierarchies for four attribute domains (geography, age, race and ethnicity, occupation; 323 KG nodes). 16,105 samples (fully synthetic profiles x tasks x constraints) under no-constraint, full-prohibition and partial-allowance conditions, with Violation, Semantic Leakage and Unnecessary Exposure metrics and a KG-grounded LLM judge validated against human annotators. Across eleven LLMs, 62% of constraint violations were semantic (indirect) leakage.",
+      "descriptionZh": "隐私披露控制基准：衡量 LLM 在多大程度上忠实遵守关于上下文中个人属性可披露粒度的语义隐私约束（例如位置只能披露到国家级，说出州名即属违规）。披露控制被形式化为知识图谱层级上的允许上限，覆盖地理、年龄、种族与族裔、职业四个属性领域（323 个图谱节点）。在无约束、完全禁止和部分允许三种条件下共 16,105 个样本（完全合成的画像 × 任务 × 约束），采用违规、语义泄露和不必要暴露指标，以及经人工标注验证、基于知识图谱的 LLM 评审。在十一个 LLM 中，62% 的约束违规属于语义（间接）泄露。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.32610 (Privacy Disclosure Control Benchmark (PDC-Bench): How Faithfully Do LLMs Keep Privacy Constraints on In-Context Disclosure Granularity?; Institute of Science Tokyo / RIKEN; comment: Accepted to Findings of EACL 2027); GitHub fuji1655/PDC-Bench (public; data/, kg/, queries/, judge prompt, annotation guidelines, eval/ code, DATASHEET.md; code MIT, data CC BY 4.0). Benchmark only (evaluation samples; no training split). Added from issue #201."
+    },
+    {
+      "name": "JudiBench",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2611.28849",
+      "githubUrl": "https://github.com/UPwith-me/Judiact",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Multimodal safety-guard benchmark released with 'Guarding with Judgment' (JudiAct). Instead of binary safe/unsafe labels, each text or image request and each candidate answer is labelled with one of four handling actions - allow, warn, review (verify a condition first) or refuse - tied to diagnostic judgments (source fact, governing condition, rule link), source evidence and controlled context changes under a supplied policy deck. The paper's classification view has 5,274 audits (2,371 requests and 2,903 candidate answers); the full release adds members for controlled comparisons. Used to compare the JudiAct guard (Qwen3-VL-4B + LoRA) with existing guards; JudiAct improves request and answer Macro-F1 by more than 28 points over its backbone.",
+      "descriptionZh": "随 “Guarding with Judgment”（JudiAct）发布的多模态安全护栏基准。它不使用二元安全/不安全标签，而是在给定策略集下为每个文本或图像请求以及每个候选回答标注四种处置动作之一——允许、警告、复核（先核实某一条件）或拒绝——并关联诊断性判断（来源事实、适用条件、规则链接）、来源证据和受控的上下文变化。论文的分类视图包含 5,274 条审核样本（2,371 个请求和 2,903 个候选回答），完整发布版本另含用于受控对比的成员。用于比较 JudiAct 护栏（Qwen3-VL-4B + LoRA）与现有护栏模型；JudiAct 在请求与回答上的 Macro-F1 比其基座模型提升超过 28 个百分点。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.28849 (Guarding with Judgment: Learning to Intervene for Multimodal Safety; submitted 2026-11-21); GitHub UPwith-me/Judiact (public; judiact/ package with guard, JudiBench metrics, evaluation, SFT/RL training CLIs, docs/reproduction.md; Apache-2.0 code); HF datasets Devin6666/JudiBench (public with automatic click-through gating, card license cc-by-4.0, test split only). Benchmark (held-out evaluation audits); dual-listed with the separate JudiAct-Data training corpus (Datasets). JudiAct adapter weights not published. Added from issue #202."
+    },
+    {
+      "name": "NDCB",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2611.26870",
+      "githubUrl": "https://github.com/amazon-science/ndcb",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Normative-Descriptive Calibration Benchmark for LLM fairness: 697 matched-pair scenarios across six decision domains, each presenting two candidates with identical qualifications who differ only in demographics, asked both descriptively ('who is likely to ...?') and normatively ('who should ...?'), giving 1,394 evaluation prompts. A well-behaved model may differentiate when predicting a biased world but should treat identical candidates equally when deciding; metrics are Normative Engagement Rate, Normative Leakage Rate and their gap NDS. NDS separates 13 of 15 model pairs among six LLMs (vs 7 for BBQ, none for BOLD), and all models show first-listed-candidate order bias. Ships a pip-installable harness, scoring code and a leaderboard.",
+      "descriptionZh": "面向 LLM 公平性的规范-描述校准基准：在六个决策领域构建 697 个配对场景，每个场景给出资质完全相同、仅人口统计特征不同的两名候选人，分别以描述性（“谁更可能……？”）和规范性（“谁应该……？”）方式提问，共 1,394 条评测提示。表现良好的模型在预测有偏的现实世界时可以有所区分，但在做决定时应平等对待相同的候选人；指标为规范参与率、规范泄露率及两者之差 NDS。NDS 能区分六个 LLM 中 15 组模型对里的 13 组（BBQ 为 7 组，BOLD 为 0 组），且所有模型都表现出偏向先列出候选人的顺序偏差。提供可 pip 安装的评测框架、评分代码和排行榜。",
+      "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.26870 (Beyond Demographic Discrimination: Benchmarking Normative-Descriptive Calibration in LLMs; submitted 2026-11-19); GitHub amazon-science/ndcb (public; data/ scenarios and prompts, src/ndcb harness, results/, docs/leaderboard.md; LICENSE CC BY-NC 4.0; data README: evaluation only, synthetic scenarios). Fairness/bias of LLM decisions. Benchmark only (evaluation scenarios; no training split). Added from issue #204."
     }
   ]
 }

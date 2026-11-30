@@ -1213,6 +1213,53 @@ export const datasetConfig: SubpageConfig = {
       domain: "LLMs",
     },
     {
+      name: "JudiAct-Data",
+      note: "20,126 training audits of text/image requests and candidate answers for multimodal safety guards, each labelled with a handling action (allow, warn, review, refuse) plus diagnostic judgments (source fact, governing condition, rule link) and source evidence against a policy deck, with a validation split, released for SFT and RL training of the JudiAct guard.",
+      type: "LLMs",
+      venue: "arXiv 2026 / JudiAct",
+      year: "2026",
+      tags: [
+        "training data",
+      ],
+      stats: [
+        {
+          label: "Recorded size",
+          value: "20,126 train audits + validation split (plus auxiliary text/image training data)",
+        },
+      ],
+      resources: [
+        {
+          label: "Hugging Face",
+          href: "https://huggingface.co/datasets/Devin6666/JudiAct-Data",
+        },
+        {
+          label: "Paper",
+          href: "https://arxiv.org/abs/2611.28849",
+        },
+        {
+          label: "GitHub",
+          href: "https://github.com/UPwith-me/Judiact",
+        },
+      ],
+      primaryUrl: "https://huggingface.co/datasets/Devin6666/JudiAct-Data",
+      domains: [
+        "LLMs",
+      ],
+      usageCount: 1,
+      sourcePapers: [
+        {
+          arxivId: "2611.28849",
+          domain: "LLMs",
+          evidence: "Official HF Devin6666/JudiAct-Data ships data/train.jsonl (20,126 training audits) and data/validation.jsonl plus auxiliary native text/image training files; arXiv:2611.28849 abstract describes 'a corpus of 20,126 training audits and the JudiBench benchmark' and trains the JudiAct guard (Qwen3-VL-4B) with SFT then audit-feedback RL on it; the GitHub repo's docs/reproduction.md documents the trainer's input bundle.",
+          source: {
+            type: "primary-paper",
+            url: "https://arxiv.org/abs/2611.28849",
+          },
+        },
+      ],
+      domain: "LLMs",
+    },
+    {
       name: "LlavaGuard Dataset",
       note: "5,466 image–text safety examples collected and expert-annotated with ratings, categories, and rationales for training and evaluating multimodal guard models.",
       type: "Agents",
