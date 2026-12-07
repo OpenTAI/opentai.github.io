@@ -2322,6 +2322,53 @@ export const datasetConfig: SubpageConfig = {
       domain: "LLMs",
     },
     {
+      name: "SRR (Situational Risk Reasoning)",
+      note: "Post-training data for situational risk awareness in vision-language models - activities that are safe in isolation but unsafe in a particular visual scene, over nine risk sources (distraction, sport, etiquette, weather, electricity, fire, animal, location, hygiene) - with image conversations whose target responses use a safety chain-of-thought format (think / Safe-Unsafe judgement / answer) for SFT.",
+      type: "LLMs",
+      venue: "NeurIPS 2026 (Evaluations and Datasets Track) / SRR",
+      year: "2026",
+      tags: [
+        "training data",
+      ],
+      stats: [
+        {
+          label: "Recorded size",
+          value: "6,169 SFT examples (2,192 core SRR examples plus reformatted VLGuard and LLaVA-1.5 examples)",
+        },
+      ],
+      resources: [
+        {
+          label: "Hugging Face",
+          href: "https://huggingface.co/datasets/Anonymous-SRR/SRR",
+        },
+        {
+          label: "Paper",
+          href: "https://arxiv.org/abs/2612.00573",
+        },
+        {
+          label: "GitHub",
+          href: "https://github.com/Seeyn/SRR",
+        },
+      ],
+      primaryUrl: "https://huggingface.co/datasets/Anonymous-SRR/SRR",
+      domains: [
+        "LLMs",
+      ],
+      usageCount: 1,
+      sourcePapers: [
+        {
+          arxivId: "2612.00573",
+          domain: "LLMs",
+          evidence: "arXiv:2612.00573 abstract introduces 'the first post-training dataset' for situational risk reasoning; official HF Anonymous-SRR/SRR ships 11 train parquet shards (6,169 SFT examples); the GitHub repo's TRAINING.md gives the LLaMA-Factory LoRA fine-tuning recipe and LoRA adapters for Qwen2-VL-7B, Qwen2.5-VL-7B and LLaVA-NeXT-7B are released.",
+          source: {
+            type: "primary-paper",
+            url: "https://arxiv.org/abs/2612.00573",
+          },
+        },
+      ],
+      domain: "LLMs",
+    },
+    {
       name: "Stable Alignment Sandbox sample datasets",
       note: "2 public interaction-data sample files, drawn from a 169K sandbox-generated set, released for constructing three alignment-training stages.",
       type: "LLMs",
@@ -2575,6 +2622,53 @@ export const datasetConfig: SubpageConfig = {
           source: {
             type: "primary-paper",
             url: "https://arxiv.org/abs/2109.07958",
+          },
+        },
+      ],
+      domain: "LLMs",
+    },
+    {
+      name: "TUTUS Preference Data",
+      note: "Official preference training split of TUTUS for aligning MLLMs toward identity anonymization: celebrity training images with model-specific preference files whose preferred, identity-suppressing responses are GPT-4.1-generated, for six LLaVA/Qwen MLLMs, used for preference optimization and unlearning post-training; also ships the MLLMU-Bench fine-tuning data used to personalise fictitious identities.",
+      type: "LLMs",
+      venue: "WACV 2027 (Dataset Track) / TUTUS",
+      year: "2026",
+      tags: [
+        "training data",
+      ],
+      stats: [
+        {
+          label: "Recorded size",
+          value: "15,000 celebrity training images with model-specific preference CSVs for six MLLMs (plus MLLMU-Bench fine-tuning parquet)",
+        },
+      ],
+      resources: [
+        {
+          label: "Hugging Face",
+          href: "https://huggingface.co/datasets/s1m0neee/TUTUS",
+        },
+        {
+          label: "Paper",
+          href: "https://arxiv.org/abs/2612.01883",
+        },
+        {
+          label: "GitHub",
+          href: "https://github.com/SimoneCaldarella/who-is-in-the-image",
+        },
+      ],
+      primaryUrl: "https://huggingface.co/datasets/s1m0neee/TUTUS",
+      domains: [
+        "LLMs",
+      ],
+      usageCount: 1,
+      sourcePapers: [
+        {
+          arxivId: "2612.01883",
+          domain: "LLMs",
+          evidence: "arXiv:2612.01883 abstract describes 'post-training using the training split of TUTUS: a preference dataset used to align models toward identity anonymization'; official HF s1m0neee/TUTUS ships celebdata/train/ images and model-specific preference files celebdata/annotations/TUTUS-PD-V0/V1-*.csv, separate from the TUTUS-DEV / TUTUS-TS-P / TUTUS-TS-P-HELDOUT evaluation annotations and celebdata/test images; the GitHub README documents 15,000 collected preference images and training with the TUTUS-PD-V1 CSVs.",
+          source: {
+            type: "primary-paper",
+            url: "https://arxiv.org/abs/2612.01883",
           },
         },
       ],

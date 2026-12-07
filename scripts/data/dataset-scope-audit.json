@@ -1038,6 +1038,18 @@
       "status": "keep",
       "reason": "Kept: official HF release ships distinct train (20,126 audits) and validation splits plus auxiliary training data used for SFT and RL training of the JudiAct multimodal guard; separate from the held-out JudiBench test set in its own HF repo. Dual-listed from issue #203.",
       "sourceUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data"
+    },
+    {
+      "name": "TUTUS Preference Data",
+      "status": "keep",
+      "reason": "Kept: official HF release ships a distinct preference training split (celebdata/train images and TUTUS-PD preference CSVs) used for preference-optimization and unlearning post-training toward identity anonymization in MLLMs; separate from the held-out TUTUS evaluation splits. Dual-listed from issue #211.",
+      "sourceUrl": "https://huggingface.co/datasets/s1m0neee/TUTUS"
+    },
+    {
+      "name": "SRR (Situational Risk Reasoning)",
+      "status": "keep",
+      "reason": "Kept: official HF release ships a 6,169-example SFT train split with safety chain-of-thought targets for situational risk reasoning in VLMs, with a documented LoRA fine-tuning recipe. Dataset only. Added from issue #212.",
+      "sourceUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR"
     }
   ]
 }

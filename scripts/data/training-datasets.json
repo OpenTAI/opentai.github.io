@@ -2182,6 +2182,38 @@
       "size": "20,126 train audits + validation split (plus auxiliary text/image training data)",
       "summary": "20,126 training audits of text/image requests and candidate answers for multimodal safety guards, each labelled with a handling action (allow, warn, review, refuse) plus diagnostic judgments (source fact, governing condition, rule link) and source evidence against a policy deck, with a validation split, released for SFT and RL training of the JudiAct guard.",
       "summarySourceUrl": "https://huggingface.co/datasets/Devin6666/JudiAct-Data"
+    },
+    {
+      "name": "TUTUS Preference Data",
+      "domain": "LLMs",
+      "year": "2026",
+      "venue": "WACV 2027 (Dataset Track) / TUTUS",
+      "paperUrl": "https://arxiv.org/abs/2612.01883",
+      "githubUrl": "https://github.com/SimoneCaldarella/who-is-in-the-image",
+      "dataUrl": "https://huggingface.co/datasets/s1m0neee/TUTUS",
+      "sourceUrl": "https://huggingface.co/datasets/s1m0neee/TUTUS",
+      "trainingEvidence": "arXiv:2612.01883 abstract describes 'post-training using the training split of TUTUS: a preference dataset used to align models toward identity anonymization'; official HF s1m0neee/TUTUS ships celebdata/train/ images and model-specific preference files celebdata/annotations/TUTUS-PD-V0/V1-*.csv, separate from the TUTUS-DEV / TUTUS-TS-P / TUTUS-TS-P-HELDOUT evaluation annotations and celebdata/test images; the GitHub README documents 15,000 collected preference images and training with the TUTUS-PD-V1 CSVs.",
+      "linkVerificationEvidenceUrl": "https://huggingface.co/datasets/s1m0neee/TUTUS",
+      "linkVerificationReason": "HF s1m0neee/TUTUS resolves (public, not gated; license other/component-specific, empty LICENSE file; card says the packaging does not establish public redistribution rights for web-sourced celebrity imagery; contains real celebrity faces) with distinct train and test image folders and preference vs evaluation annotation files; GitHub SimoneCaldarella/who-is-in-the-image (no LICENSE file) and arXiv:2612.01883 resolve. Distinct from the held-out TUTUS evaluation splits (listed as Benchmark). Dual-listed from issue #211.",
+      "size": "15,000 celebrity training images with model-specific preference CSVs for six MLLMs (plus MLLMU-Bench fine-tuning parquet)",
+      "summary": "Official preference training split of TUTUS for aligning MLLMs toward identity anonymization: celebrity training images with model-specific preference files whose preferred, identity-suppressing responses are GPT-4.1-generated, for six LLaVA/Qwen MLLMs, used for preference optimization and unlearning post-training; also ships the MLLMU-Bench fine-tuning data used to personalise fictitious identities.",
+      "summarySourceUrl": "https://huggingface.co/datasets/s1m0neee/TUTUS"
+    },
+    {
+      "name": "SRR (Situational Risk Reasoning)",
+      "domain": "LLMs",
+      "year": "2026",
+      "venue": "NeurIPS 2026 (Evaluations and Datasets Track) / SRR",
+      "paperUrl": "https://arxiv.org/abs/2612.00573",
+      "githubUrl": "https://github.com/Seeyn/SRR",
+      "dataUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR",
+      "sourceUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR",
+      "trainingEvidence": "arXiv:2612.00573 abstract introduces 'the first post-training dataset' for situational risk reasoning; official HF Anonymous-SRR/SRR ships 11 train parquet shards (6,169 SFT examples); the GitHub repo's TRAINING.md gives the LLaMA-Factory LoRA fine-tuning recipe and LoRA adapters for Qwen2-VL-7B, Qwen2.5-VL-7B and LLaVA-NeXT-7B are released.",
+      "linkVerificationEvidenceUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR",
+      "linkVerificationReason": "HF Anonymous-SRR/SRR resolves (public, not gated, CC BY-NC 4.0; docs/LICENSING.md; third-party VLGuard, LLaVA-Instruct and MS COCO content keeps its own terms; anonymous review account) with a train split; GitHub Seeyn/SRR (no LICENSE file) and arXiv:2612.00573 resolve. Dataset only: the paper evaluates on existing benchmarks and releases no separate SRR evaluation benchmark. Added from issue #212.",
+      "size": "6,169 SFT examples (2,192 core SRR examples plus reformatted VLGuard and LLaVA-1.5 examples)",
+      "summary": "Post-training data for situational risk awareness in vision-language models - activities that are safe in isolation but unsafe in a particular visual scene, over nine risk sources (distraction, sport, etiquette, weather, electricity, fire, animal, location, hygiene) - with image conversations whose target responses use a safety chain-of-thought format (think / Safe-Unsafe judgement / answer) for SFT.",
+      "summarySourceUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR"
     }
   ]
 }

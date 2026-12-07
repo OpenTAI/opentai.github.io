@@ -165,6 +165,13 @@ export const trendingBenchmarkSlugs: readonly string[] = [
   "pdc-bench",
   "judibench",
   "ndcb",
+  "sudobench",
+  "vad-bench",
+  "agentabstain",
+  "48lawsbench",
+  "tutus",
+  "halluword",
+  "egoproof",
 ];
 
 export const trendingDatasetSlugs: readonly string[] = [
@@ -208,10 +215,12 @@ export const trendingDatasetSlugs: readonly string[] = [
   "socio-moral-image-database",
   "srft-self-reflection-training-data",
   "srqa",
+  "srr-situational-risk-reasoning",
   "stanford-human-preferences",
   "texas-spoofing-test-battery-texbat",
   "toxicchat",
   "truthfulqa-evaluator-fine-tuning-data",
+  "tutus-preference-data",
   "virus",
   "wildguardmix",
   "wildjailbreak",

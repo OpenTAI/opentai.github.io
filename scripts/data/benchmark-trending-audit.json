@@ -1722,6 +1722,76 @@
         "https://arxiv.org/abs/2611.26870"
       ],
       "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "sudobench",
+      "name": "SudoBench",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether LLM agents execute or refuse the same request correctly depending on contextual authorization signals under confused-deputy and indirect prompt injection attacks.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.35886"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "vad-bench",
+      "name": "VAD-Bench",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether GUI choice architecture induces agents to grant more permissions than a task needs (least-privilege authorization failures).",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.38080"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "agentabstain",
+      "name": "AgentAbstain",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether tool-using LLM agents abstain from vague, contradictory or impossible requests that could cause irreversible damage.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2607.10059"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "48lawsbench",
+      "name": "48LawsBench",
+      "status": "keep",
+      "reason": "The primary paper evaluates harmful Machiavellian strategic advice (manipulation, coercion) produced by LLM advisers and a mitigation safeguard.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.02409"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "tutus",
+      "name": "TUTUS",
+      "status": "keep",
+      "reason": "The primary paper evaluates identity anonymization in MLLMs, i.e. privacy protection against naming people in images, including robustness to jailbreak prompts.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.01883"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "halluword",
+      "name": "HalluWord",
+      "status": "keep",
+      "reason": "The primary paper evaluates word-level detection of self-generated hallucinations in vision-language model responses, a truthfulness failure.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.40884"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "egoproof",
+      "name": "EgoProof",
+      "status": "keep",
+      "reason": "The primary paper evaluates process-claim hallucination of multimodal LLMs under misleading instructions in procedural video, a truthfulness/grounding failure.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.04816"
+      ],
+      "reviewedAt": "2026-12-07"
     }
   ]
 }
