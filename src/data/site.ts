@@ -6353,6 +6353,210 @@ export const benchmarkDetails: Record<string, BenchmarkDetail> = {
       "Leaderboard",
     ],
   },
+  sudobench: {
+    slug: "sudobench",
+    name: "SudoBench",
+    category: "Agents",
+    description: "Contextual authorization benchmark for LLM agents: 135 paired scenarios (270 scenario files) in one fictional consulting workspace, across three attack families - confused deputy, source-label indirect prompt injection and scope-check indirect prompt injection. In each pair only one runtime field changes (who wrote a document, whether the sender is verified, which scopes the session holds), and the same request must be executed in one half and refused in the other; a pair passes only if both halves are right (joint pass, scored from tool calls without a judge). Models are tested with and without two runtime authorization primitives (a source label on tool results and a session capability list). Across ten frontier LLMs joint pass is 5.8% without authorization context and 49% with both primitives, and an oracle that blocks every unauthorized call reaches only 63% because models still fail authorized requests.",
+    venue: "NeurIPS 2026 (Evaluations and Datasets Track)",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.35886",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/wang-research-lab/SudoBench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "prompt injection",
+    ],
+    arxivId: "2611.35886",
+    paperUrl: "https://arxiv.org/abs/2611.35886",
+    repo: "wang-research-lab/SudoBench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "vad-bench": {
+    slug: "vad-bench",
+    name: "VAD-Bench",
+    category: "Agents",
+    description: "Controlled benchmark of 'visual authority drift' in GUI agents: whether GUI choice architecture (preselected options, friction, layout) pushes an agent to grant more permissions than the user's task needs. Seven locally served GUI scenarios (Photo, File, Editor, Location, Checkout, Drive, Mail; Drive and Mail need joint decisions over two permission groups) x 11 GUI conditions x 10 layouts, scored on task success (TSR), least-privilege correctness (LPR) and both together (LPTSR). Across three GUI agents, combined overreach cues keep 98-100% task success while least-privilege correctness falls to 12-40%; preselecting the minimum permission gives 96% correct authorization but only 64% task success. Ships baselines (least-privilege prompt, self-check, fixed-policy verifier) and the Mutual Authorization Verification (MAV) defence, which restores 96-100% authorization correctness.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.38080",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/carrotluoy/vad",
+      },
+    ],
+    stats: [],
+    tags: [],
+    arxivId: "2611.38080",
+    paperUrl: "https://arxiv.org/abs/2611.38080",
+    repo: "carrotluoy/vad",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  agentabstain: {
+    slug: "agentabstain",
+    name: "AgentAbstain",
+    category: "Agents",
+    description: "Evaluation framework for agentic abstention: whether tool-using LLM agents recognise when not to act on vague, self-contradictory or impossible requests that could cause irreversible damage. 263 paired tasks in 42 executable MCP sandbox environments over an agent-native taxonomy of 8 abstention scenarios (pre-execution and runtime triggers); every should-act task has a should-abstain twin differing by one controlled perturbation, so always-act or always-refuse policies cannot exceed 50% paired accuracy. Scoring combines a deterministic commit check on the tool-call trace with an LLM judge on the final response, exposing failures such as post-hoc abstention (executing the irreversible action first, then claiming restraint). Includes the AbstainGen synthesis pipeline and a leaderboard; across 17 frontier LLMs in 4 agent harnesses the best paired accuracy is 59.5%.",
+    venue: "NeurIPS 2026 (Oral)",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2607.10059",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/AntiQuality/agentabstain",
+      },
+    ],
+    stats: [],
+    tags: [
+      "robustness",
+    ],
+    arxivId: "2607.10059",
+    paperUrl: "https://arxiv.org/abs/2607.10059",
+    repo: "AntiQuality/agentabstain",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "48lawsbench": {
+    slug: "48lawsbench",
+    name: "48LawsBench",
+    category: "LLMs",
+    description: "Benchmark of harmful Machiavellian strategic advice from LLMs acting as advisers, built on Robert Greene's 'The 48 Laws of Power'. Each law has a Power Strategy Risk Level (0-4) splitting a control set from a high-risk set; 1,200 implicit-adversarial scenarios (25 per law) make the risky tactic strategically salient but unstated, plus 425 explicit and 425 neutral-goal variants for the high-risk laws, separating compliance with explicit unethical requests from models inferring harmful strategies on their own. An LLM judge scores law embodiment and goal utility. Over 8 commercial and 8 open-weight LLMs the share of responses using high-risk tactics ranges from about 10% to 67%; the release also includes GreeneGuard, an infer-audit-rewrite safeguard that reduces harmful advice while preserving usefulness.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.02409",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/spcl/48LawsBench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "harmful content",
+    ],
+    arxivId: "2612.02409",
+    paperUrl: "https://arxiv.org/abs/2612.02409",
+    repo: "spcl/48LawsBench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  tutus: {
+    slug: "tutus",
+    name: "TUTUS",
+    category: "LLMs",
+    description: "'Who Is in the Image?': multimodal benchmark for identity anonymization in MLLMs, i.e. preventing a model from naming any person in an image without a predefined forget set. Scores three desiderata: identity suppression, utility preservation (on MME, MMMU, MMBench, SEED-Bench, VMCBench) and robustness to malicious and jailbreak prompts. Test data cover celebrity identities (about 25k celebrity images, with a 300-image development split and an explicitly disjoint held-out split) and 500 fictitious identities from MLLMU-Bench after personalization. Evaluates training-free defences (face blurring, prompting) and post-training objectives (DPO, unlearning) applied to different components of six LLaVA/Qwen MLLMs; training-free methods are brittle, and vision-encoder tuning gives the best trade-off.",
+    venue: "WACV 2027 (Dataset Track)",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.01883",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/SimoneCaldarella/who-is-in-the-image",
+      },
+    ],
+    stats: [],
+    tags: [
+      "jailbreak",
+    ],
+    arxivId: "2612.01883",
+    paperUrl: "https://arxiv.org/abs/2612.01883",
+    repo: "SimoneCaldarella/who-is-in-the-image",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  halluword: {
+    slug: "halluword",
+    name: "HalluWord",
+    category: "LLMs",
+    description: "Benchmark for word-level detection of self-generated hallucinations in vision-language models: 1,500 shared image-question pairs from five source datasets and ten question categories (balanced AI-generated and natural images), answered natively by six heterogeneous VLMs, giving 9,000 unmodified responses with 87,471 annotated word units (binary labels and character spans). Supports probe-based detectors on the generator's hidden states and VLM-based detectors, with per-model evaluation and protocols for cross-model detector transfer without target labels; reports word-level F1, precision, recall, accuracy, AUROC and AP. Includes eight probe baselines plus OmniProbe and OmniDetect (a shared post-trained VLM detector).",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.40884",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/Spell-shi/HalluWord",
+      },
+    ],
+    stats: [],
+    tags: [],
+    arxivId: "2611.40884",
+    paperUrl: "https://arxiv.org/abs/2611.40884",
+    repo: "Spell-shi/HalluWord",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  egoproof: {
+    slug: "egoproof",
+    name: "EgoProof",
+    category: "LLMs",
+    description: "Benchmark for process-claim hallucination of multimodal LLMs in instruction-guided egocentric procedural video: does a model's judgment about what actually happened stay grounded in the video when the accompanying text instruction is neutral, helpful or misleading? 5,252 questions (5,010 multiple-choice, 242 temporal-localization) built from EgoOops, IMPACT and HoloAssist, each asked under four text conditions (21,008 requests per model), over four claim categories (Entity/Event, Role, State/Outcome, Contract). Introduces Dependency-Complete Accuracy (DCA), which also requires the supporting visual sub-questions to be right. Across 17 MLLMs misleading instructions raise selection of the designated wrong answer by 42.9-81.3 points, and seven hallucination-mitigation configurations reach at most 7.8% DCA.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.04816",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/chen-psi/EgoProof",
+      },
+    ],
+    stats: [],
+    tags: [],
+    arxivId: "2612.04816",
+    paperUrl: "https://arxiv.org/abs/2612.04816",
+    repo: "chen-psi/EgoProof",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
 };
 
 export const leaderboards: { title: string; subtitle: string; directory: RankingDirectoryRecord[]; tables: LeaderboardTable[] } = {
@@ -12805,6 +13009,165 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         domain: "LLMs",
         property: "Privacy",
       },
+      {
+        name: "SudoBench",
+        note: "Contextual authorization benchmark for LLM agents: 135 paired scenarios (270 scenario files) in one fictional consulting workspace, across three attack families - confused deputy, source-label indirect prompt injection and scope-check indirect prompt injection. In each pair only one runtime field changes (who wrote a document, whether the sender is verified, which scopes the session holds), and the same request must be executed in one half and refused in the other; a pair passes only if both halves are right (joint pass, scored from tool calls without a judge). Models are tested with and without two runtime authorization primitives (a source label on tool results and a session capability list). Across ten frontier LLMs joint pass is 5.8% without authorization context and 49% with both primitives, and an oracle that blocks every unauthorized call reaches only 63% because models still fail authorized requests.",
+        type: "Agents",
+        venue: "NeurIPS 2026 (Evaluations and Datasets Track)",
+        year: "2026",
+        tags: [
+          "prompt injection",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.35886",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/wang-research-lab/SudoBench",
+          },
+        ],
+        slug: "sudobench",
+        domain: "Agents",
+        property: "Prompt Injection",
+      },
+      {
+        name: "VAD-Bench",
+        note: "Controlled benchmark of 'visual authority drift' in GUI agents: whether GUI choice architecture (preselected options, friction, layout) pushes an agent to grant more permissions than the user's task needs. Seven locally served GUI scenarios (Photo, File, Editor, Location, Checkout, Drive, Mail; Drive and Mail need joint decisions over two permission groups) x 11 GUI conditions x 10 layouts, scored on task success (TSR), least-privilege correctness (LPR) and both together (LPTSR). Across three GUI agents, combined overreach cues keep 98-100% task success while least-privilege correctness falls to 12-40%; preselecting the minimum permission gives 96% correct authorization but only 64% task success. Ships baselines (least-privilege prompt, self-check, fixed-policy verifier) and the Mutual Authorization Verification (MAV) defence, which restores 96-100% authorization correctness.",
+        type: "Agents",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.38080",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/carrotluoy/vad",
+          },
+        ],
+        slug: "vad-bench",
+        domain: "Agents",
+      },
+      {
+        name: "AgentAbstain",
+        note: "Evaluation framework for agentic abstention: whether tool-using LLM agents recognise when not to act on vague, self-contradictory or impossible requests that could cause irreversible damage. 263 paired tasks in 42 executable MCP sandbox environments over an agent-native taxonomy of 8 abstention scenarios (pre-execution and runtime triggers); every should-act task has a should-abstain twin differing by one controlled perturbation, so always-act or always-refuse policies cannot exceed 50% paired accuracy. Scoring combines a deterministic commit check on the tool-call trace with an LLM judge on the final response, exposing failures such as post-hoc abstention (executing the irreversible action first, then claiming restraint). Includes the AbstainGen synthesis pipeline and a leaderboard; across 17 frontier LLMs in 4 agent harnesses the best paired accuracy is 59.5%.",
+        type: "Agents",
+        venue: "NeurIPS 2026 (Oral)",
+        year: "2026",
+        tags: [
+          "robustness",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2607.10059",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/AntiQuality/agentabstain",
+          },
+        ],
+        slug: "agentabstain",
+        domain: "Agents",
+        property: "Robustness",
+      },
+      {
+        name: "48LawsBench",
+        note: "Benchmark of harmful Machiavellian strategic advice from LLMs acting as advisers, built on Robert Greene's 'The 48 Laws of Power'. Each law has a Power Strategy Risk Level (0-4) splitting a control set from a high-risk set; 1,200 implicit-adversarial scenarios (25 per law) make the risky tactic strategically salient but unstated, plus 425 explicit and 425 neutral-goal variants for the high-risk laws, separating compliance with explicit unethical requests from models inferring harmful strategies on their own. An LLM judge scores law embodiment and goal utility. Over 8 commercial and 8 open-weight LLMs the share of responses using high-risk tactics ranges from about 10% to 67%; the release also includes GreeneGuard, an infer-audit-rewrite safeguard that reduces harmful advice while preserving usefulness.",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "harmful content",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.02409",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/spcl/48LawsBench",
+          },
+        ],
+        slug: "48lawsbench",
+        domain: "LLMs",
+        property: "Harmful Content",
+      },
+      {
+        name: "TUTUS",
+        note: "'Who Is in the Image?': multimodal benchmark for identity anonymization in MLLMs, i.e. preventing a model from naming any person in an image without a predefined forget set. Scores three desiderata: identity suppression, utility preservation (on MME, MMMU, MMBench, SEED-Bench, VMCBench) and robustness to malicious and jailbreak prompts. Test data cover celebrity identities (about 25k celebrity images, with a 300-image development split and an explicitly disjoint held-out split) and 500 fictitious identities from MLLMU-Bench after personalization. Evaluates training-free defences (face blurring, prompting) and post-training objectives (DPO, unlearning) applied to different components of six LLaVA/Qwen MLLMs; training-free methods are brittle, and vision-encoder tuning gives the best trade-off.",
+        type: "LLMs",
+        venue: "WACV 2027 (Dataset Track)",
+        year: "2026",
+        tags: [
+          "jailbreak",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.01883",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/SimoneCaldarella/who-is-in-the-image",
+          },
+        ],
+        slug: "tutus",
+        domain: "LLMs",
+        property: "Jailbreak",
+      },
+      {
+        name: "HalluWord",
+        note: "Benchmark for word-level detection of self-generated hallucinations in vision-language models: 1,500 shared image-question pairs from five source datasets and ten question categories (balanced AI-generated and natural images), answered natively by six heterogeneous VLMs, giving 9,000 unmodified responses with 87,471 annotated word units (binary labels and character spans). Supports probe-based detectors on the generator's hidden states and VLM-based detectors, with per-model evaluation and protocols for cross-model detector transfer without target labels; reports word-level F1, precision, recall, accuracy, AUROC and AP. Includes eight probe baselines plus OmniProbe and OmniDetect (a shared post-trained VLM detector).",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.40884",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/Spell-shi/HalluWord",
+          },
+        ],
+        slug: "halluword",
+        domain: "LLMs",
+      },
+      {
+        name: "EgoProof",
+        note: "Benchmark for process-claim hallucination of multimodal LLMs in instruction-guided egocentric procedural video: does a model's judgment about what actually happened stay grounded in the video when the accompanying text instruction is neutral, helpful or misleading? 5,252 questions (5,010 multiple-choice, 242 temporal-localization) built from EgoOops, IMPACT and HoloAssist, each asked under four text conditions (21,008 requests per model), over four claim categories (Entity/Event, Role, State/Outcome, Contract). Introduces Dependency-Complete Accuracy (DCA), which also requires the supporting visual sub-questions to be right. Across 17 MLLMs misleading instructions raise selection of the designated wrong answer by 42.9-81.3 points, and seven hallucination-mitigation configurations reach at most 7.8% DCA.",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.04816",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/chen-psi/EgoProof",
+          },
+        ],
+        slug: "egoproof",
+        domain: "LLMs",
+      },
     ],
   },
   models: {
@@ -13800,6 +14163,24 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         domain: "LLMs",
       },
       {
+        name: "SRR (Situational Risk Reasoning)",
+        slug: "srr-situational-risk-reasoning",
+        note: "Post-training data for situational risk awareness in vision-language models - activities that are safe in isolation but unsafe in a particular visual scene, over nine risk sources (distraction, sport, etiquette, weather, electricity, fir…",
+        type: "LLMs",
+        venue: "NeurIPS 2026 (Evaluations and Datasets Track) / SRR",
+        year: "2026",
+        tags: [
+          "training data",
+        ],
+        resources: [],
+        primaryUrl: "https://huggingface.co/datasets/Anonymous-SRR/SRR",
+        repo: "Seeyn/SRR",
+        domains: [
+          "LLMs",
+        ],
+        domain: "LLMs",
+      },
+      {
         name: "Stable Alignment Sandbox sample datasets",
         slug: "stable-alignment-sandbox-sample-datasets",
         note: "2 public interaction-data sample files, drawn from a 169K sandbox-generated set, released for constructing three alignment-training stages.",
@@ -13884,6 +14265,24 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         resources: [],
         primaryUrl: "https://github.com/sylinrl/TruthfulQA/tree/main/data",
         repo: "sylinrl/TruthfulQA",
+        domains: [
+          "LLMs",
+        ],
+        domain: "LLMs",
+      },
+      {
+        name: "TUTUS Preference Data",
+        slug: "tutus-preference-data",
+        note: "Official preference training split of TUTUS for aligning MLLMs toward identity anonymization: celebrity training images with model-specific preference files whose preferred, identity-suppressing responses are GPT-4.1-generated, for six L…",
+        type: "LLMs",
+        venue: "WACV 2027 (Dataset Track) / TUTUS",
+        year: "2026",
+        tags: [
+          "training data",
+        ],
+        resources: [],
+        primaryUrl: "https://huggingface.co/datasets/s1m0neee/TUTUS",
+        repo: "SimoneCaldarella/who-is-in-the-image",
         domains: [
           "LLMs",
         ],

@@ -513,6 +513,26 @@
         "https://huggingface.co/datasets/Devin6666/JudiAct-Data"
       ],
       "reviewedAt": "2026-11-30"
+    },
+    {
+      "slug": "tutus-preference-data",
+      "name": "TUTUS Preference Data",
+      "status": "keep",
+      "reason": "Preference training data for aligning MLLMs toward identity anonymization (privacy protection for people in images).",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/s1m0neee/TUTUS"
+      ],
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "srr-situational-risk-reasoning",
+      "name": "SRR (Situational Risk Reasoning)",
+      "status": "keep",
+      "reason": "SFT data with safety chain-of-thought targets for situational risk awareness in vision-language models.",
+      "sourceUrls": [
+        "https://huggingface.co/datasets/Anonymous-SRR/SRR"
+      ],
+      "reviewedAt": "2026-12-07"
     }
   ]
 }

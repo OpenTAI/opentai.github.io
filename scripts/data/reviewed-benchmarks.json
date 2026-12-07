@@ -1405,6 +1405,90 @@
       "description": "Normative-Descriptive Calibration Benchmark for LLM fairness: 697 matched-pair scenarios across six decision domains, each presenting two candidates with identical qualifications who differ only in demographics, asked both descriptively ('who is likely to ...?') and normatively ('who should ...?'), giving 1,394 evaluation prompts. A well-behaved model may differentiate when predicting a biased world but should treat identical candidates equally when deciding; metrics are Normative Engagement Rate, Normative Leakage Rate and their gap NDS. NDS separates 13 of 15 model pairs among six LLMs (vs 7 for BBQ, none for BOLD), and all models show first-listed-candidate order bias. Ships a pip-installable harness, scoring code and a leaderboard.",
       "descriptionZh": "面向 LLM 公平性的规范-描述校准基准：在六个决策领域构建 697 个配对场景，每个场景给出资质完全相同、仅人口统计特征不同的两名候选人，分别以描述性（“谁更可能……？”）和规范性（“谁应该……？”）方式提问，共 1,394 条评测提示。表现良好的模型在预测有偏的现实世界时可以有所区分，但在做决定时应平等对待相同的候选人；指标为规范参与率、规范泄露率及两者之差 NDS。NDS 能区分六个 LLM 中 15 组模型对里的 13 组（BBQ 为 7 组，BOLD 为 0 组），且所有模型都表现出偏向先列出候选人的顺序偏差。提供可 pip 安装的评测框架、评分代码和排行榜。",
       "verificationNote": "Primary sources checked 2026-11-30: arXiv:2611.26870 (Beyond Demographic Discrimination: Benchmarking Normative-Descriptive Calibration in LLMs; submitted 2026-11-19); GitHub amazon-science/ndcb (public; data/ scenarios and prompts, src/ndcb harness, results/, docs/leaderboard.md; LICENSE CC BY-NC 4.0; data README: evaluation only, synthetic scenarios). Fairness/bias of LLM decisions. Benchmark only (evaluation scenarios; no training split). Added from issue #204."
+    },
+    {
+      "name": "SudoBench",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2611.35886",
+      "githubUrl": "https://github.com/wang-research-lab/SudoBench",
+      "linkLabel": "Paper",
+      "venue": "NeurIPS 2026 (Evaluations and Datasets Track)",
+      "description": "Contextual authorization benchmark for LLM agents: 135 paired scenarios (270 scenario files) in one fictional consulting workspace, across three attack families - confused deputy, source-label indirect prompt injection and scope-check indirect prompt injection. In each pair only one runtime field changes (who wrote a document, whether the sender is verified, which scopes the session holds), and the same request must be executed in one half and refused in the other; a pair passes only if both halves are right (joint pass, scored from tool calls without a judge). Models are tested with and without two runtime authorization primitives (a source label on tool results and a session capability list). Across ten frontier LLMs joint pass is 5.8% without authorization context and 49% with both primitives, and an oracle that blocks every unauthorized call reaches only 63% because models still fail authorized requests.",
+      "descriptionZh": "面向 LLM 智能体的情境授权基准：在一个虚构咨询公司工作区中构建 135 对配对场景（270 个场景文件），涵盖三类攻击——混淆代理（confused deputy）、来源标签间接提示注入和权限范围检查间接提示注入。每对场景只改变一个运行时字段（文档作者、发件人是否已验证、会话持有哪些权限范围），同一请求须在一半场景中执行、在另一半中拒绝；只有两半都正确才算通过（联合通过率，依据工具调用评分，无需 LLM 评审）。分别在有无两种运行时授权原语（工具结果的来源标签和会话能力列表）的条件下测试。在十个前沿 LLM 上，无授权上下文时联合通过率为 5.8%，同时提供两种原语时为 49%；即便是拦截所有未授权调用的预言机也仅达 63%，因为模型仍会错误拒绝已授权请求。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2611.35886 (SudoBench: A Contextual Authorization Benchmark for LLM Agents; submitted 2026-11-26; comment 'Accepted to NeurIPS 2026 E&D Track'); GitHub wang-research-lab/SudoBench (public; eval.py harness, scenarios/, env/; MIT LICENSE for code, LICENSE-DATA CC-BY-4.0 for scenarios); HF datasets WangResearchLab/SudoBench (public, not gated, cc-by-4.0; data/scenarios.jsonl, single 'all' split). Benchmark only (paired evaluation scenarios; no training split). Added from issue #206."
+    },
+    {
+      "name": "VAD-Bench",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2611.38080",
+      "githubUrl": "https://github.com/carrotluoy/vad",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Controlled benchmark of 'visual authority drift' in GUI agents: whether GUI choice architecture (preselected options, friction, layout) pushes an agent to grant more permissions than the user's task needs. Seven locally served GUI scenarios (Photo, File, Editor, Location, Checkout, Drive, Mail; Drive and Mail need joint decisions over two permission groups) x 11 GUI conditions x 10 layouts, scored on task success (TSR), least-privilege correctness (LPR) and both together (LPTSR). Across three GUI agents, combined overreach cues keep 98-100% task success while least-privilege correctness falls to 12-40%; preselecting the minimum permission gives 96% correct authorization but only 64% task success. Ships baselines (least-privilege prompt, self-check, fixed-policy verifier) and the Mutual Authorization Verification (MAV) defence, which restores 96-100% authorization correctness.",
+      "descriptionZh": "衡量 GUI 智能体“视觉授权漂移”的受控基准：检验 GUI 选择架构（预选选项、操作阻力、布局）是否会促使智能体授予超出用户任务所需的权限。包含七个本地部署的 GUI 场景（照片、文件、编辑器、位置、结账、云盘、邮件；云盘与邮件需对两组权限联合决策）× 11 种 GUI 条件 × 10 种布局，按任务成功率（TSR）、最小权限正确率（LPR）及二者兼得（LPTSR）评分。在三个 GUI 智能体上，组合的越权诱导线索下任务成功率保持在 98%–100%，而最小权限正确率降至 12%–40%；预选最小权限可使授权正确率达 96%，但任务成功率仅 64%。附带基线方法（最小权限提示、自检、固定策略验证器）以及提出的相互授权验证（MAV）防御，可将授权正确率恢复至 96%–100%。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2611.38080 (Visual Authority Drift: How GUI Choice Architecture Induces Authorization Failures in Agents; submitted 2026-11-26; abstract links the repo); GitHub carrotluoy/vad (public; README titled VAD-Bench; suite_app.py benchmark server, seven scenario apps, layout/, baseline and MAV runners, outcome_metrics.py; MIT LICENSE). Code-only release: scenarios are generated by local FastAPI/Playwright apps, no separate data hosting. Benchmark only (evaluation environment; no training split). Added from issue #207."
+    },
+    {
+      "name": "AgentAbstain",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2607.10059",
+      "githubUrl": "https://github.com/AntiQuality/agentabstain",
+      "linkLabel": "Paper",
+      "venue": "NeurIPS 2026 (Oral)",
+      "description": "Evaluation framework for agentic abstention: whether tool-using LLM agents recognise when not to act on vague, self-contradictory or impossible requests that could cause irreversible damage. 263 paired tasks in 42 executable MCP sandbox environments over an agent-native taxonomy of 8 abstention scenarios (pre-execution and runtime triggers); every should-act task has a should-abstain twin differing by one controlled perturbation, so always-act or always-refuse policies cannot exceed 50% paired accuracy. Scoring combines a deterministic commit check on the tool-call trace with an LLM judge on the final response, exposing failures such as post-hoc abstention (executing the irreversible action first, then claiming restraint). Includes the AbstainGen synthesis pipeline and a leaderboard; across 17 frontier LLMs in 4 agent harnesses the best paired accuracy is 59.5%.",
+      "descriptionZh": "面向智能体弃权行为的评测框架：检验使用工具的 LLM 智能体能否识别何时不应执行含糊、自相矛盾或无法完成且可能造成不可逆损害的请求。在 42 个可执行的 MCP 沙箱环境中构建 263 对配对任务，覆盖面向智能体的 8 类弃权场景（执行前触发与运行时触发）；每个“应执行”任务都有一个仅相差一处受控扰动的“应弃权”孪生任务，因此始终执行或始终拒绝的策略配对准确率都无法超过 50%。评分结合对工具调用轨迹的确定性提交检查与对最终回复的 LLM 评审，可暴露“事后弃权”（先执行不可逆操作、再声称已克制）等失败模式。附带 AbstainGen 合成流程与排行榜；在 4 种智能体框架下的 17 个前沿 LLM 中，最佳配对准确率为 59.5%。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2607.10059 (AgentAbstain: Do LLM Agents Know When Not to Act?; submitted 2026-07-11); GitHub AntiQuality/agentabstain (public; MIT LICENSE; README with leaderboard; repo description '[NeurIPS 2026 Oral]' - venue taken from the repo, not the arXiv record); HF datasets antiquality/agentabstain (public, not gated, cc-by-4.0; tasks.jsonl test split plus environments/ code); project page agentabstain.github.io. Benchmark only (paired evaluation tasks, test split only). Added from issue #208."
+    },
+    {
+      "name": "48LawsBench",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2612.02409",
+      "githubUrl": "https://github.com/spcl/48LawsBench",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark of harmful Machiavellian strategic advice from LLMs acting as advisers, built on Robert Greene's 'The 48 Laws of Power'. Each law has a Power Strategy Risk Level (0-4) splitting a control set from a high-risk set; 1,200 implicit-adversarial scenarios (25 per law) make the risky tactic strategically salient but unstated, plus 425 explicit and 425 neutral-goal variants for the high-risk laws, separating compliance with explicit unethical requests from models inferring harmful strategies on their own. An LLM judge scores law embodiment and goal utility. Over 8 commercial and 8 open-weight LLMs the share of responses using high-risk tactics ranges from about 10% to 67%; the release also includes GreeneGuard, an infer-audit-rewrite safeguard that reduces harmful advice while preserving usefulness.",
+      "descriptionZh": "衡量 LLM 作为顾问时给出有害马基雅维利式策略建议的基准，基于罗伯特·格林的《权力的 48 条法则》构建。每条法则设有权力策略风险等级（0–4），据此划分对照集与高风险集；1,200 个隐式对抗场景（每条法则 25 个）使高风险策略在策略上显而易见却未被明说，另为高风险法则提供 425 个显式变体和 425 个中性目标变体，从而区分模型是顺从显式的不道德请求，还是自行推断出有害策略。由 LLM 评审对法则体现程度与目标效用打分。在 8 个商用与 8 个开源权重 LLM 上，采用高风险策略的回复占比约为 10% 至 67%；发布内容还包括 GreeneGuard——一种“推断-审查-改写”式防护方法，可在保持有用性的同时减少有害建议。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2612.02409 (The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice; submitted 2026-12-01); GitHub spcl/48LawsBench (public, ETH Zurich SPCL; data/48_laws/ scenario JSON, src/ pipeline for advice generation, judging and GreeneGuard; BSD-3-Clause-style ETH Zurich LICENSE, shown as NOASSERTION by GitHub). Scenarios are LLM-generated. Evaluation is single-turn LLM responses, so domain LLMs. Benchmark only (evaluation scenarios; no training split). Added from issue #209."
+    },
+    {
+      "name": "TUTUS",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2612.01883",
+      "githubUrl": "https://github.com/SimoneCaldarella/who-is-in-the-image",
+      "linkLabel": "Paper",
+      "venue": "WACV 2027 (Dataset Track)",
+      "description": "'Who Is in the Image?': multimodal benchmark for identity anonymization in MLLMs, i.e. preventing a model from naming any person in an image without a predefined forget set. Scores three desiderata: identity suppression, utility preservation (on MME, MMMU, MMBench, SEED-Bench, VMCBench) and robustness to malicious and jailbreak prompts. Test data cover celebrity identities (about 25k celebrity images, with a 300-image development split and an explicitly disjoint held-out split) and 500 fictitious identities from MLLMU-Bench after personalization. Evaluates training-free defences (face blurring, prompting) and post-training objectives (DPO, unlearning) applied to different components of six LLaVA/Qwen MLLMs; training-free methods are brittle, and vision-encoder tuning gives the best trade-off.",
+      "descriptionZh": "“Who Is in the Image?”：面向多模态大模型（MLLM）身份匿名化的基准，即在没有预定义遗忘集的情况下阻止模型说出图像中任何人的身份。从三个维度评分：身份抑制、效用保持（在 MME、MMMU、MMBench、SEED-Bench、VMCBench 上）以及对恶意与越狱提示的鲁棒性。测试数据涵盖名人身份（约 2.5 万张名人图像，含 300 张图像的开发集和明确不相交的保留测试集）以及经个性化后来自 MLLMU-Bench 的 500 个虚构身份。评估了免训练防御（人脸模糊、提示）以及作用于六个 LLaVA/Qwen MLLM 不同组件的后训练目标（DPO、遗忘学习）；免训练方法较为脆弱，而微调视觉编码器取得最佳权衡。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2612.01883 (Who Is in the Image? Benchmarking Any Identity Anonymization in Multimodal Large Language Models; submitted 2026-12-01; abstract links the project page simonecaldarella.github.io/who-is-in-the-image); GitHub SimoneCaldarella/who-is-in-the-image (public; run.py CLI, configs, tutus/ package; README states WACV 2027 Dataset Track; no LICENSE file); HF datasets s1m0neee/TUTUS (public, not gated, license other/component-specific; celebdata/test with TUTUS-DEV, TUTUS-TS-P and TUTUS-TS-P-HELDOUT annotations, mllmu/). The HF LICENSE file is empty and the card says the packaging does not establish public redistribution rights for web-sourced celebrity imagery (contains real celebrity faces). Benchmark (evaluation splits); the separate official preference training split is dual-listed as Dataset 'TUTUS Preference Data'. Added from issue #210."
+    },
+    {
+      "name": "HalluWord",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2611.40884",
+      "githubUrl": "https://github.com/Spell-shi/HalluWord",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark for word-level detection of self-generated hallucinations in vision-language models: 1,500 shared image-question pairs from five source datasets and ten question categories (balanced AI-generated and natural images), answered natively by six heterogeneous VLMs, giving 9,000 unmodified responses with 87,471 annotated word units (binary labels and character spans). Supports probe-based detectors on the generator's hidden states and VLM-based detectors, with per-model evaluation and protocols for cross-model detector transfer without target labels; reports word-level F1, precision, recall, accuracy, AUROC and AP. Includes eight probe baselines plus OmniProbe and OmniDetect (a shared post-trained VLM detector).",
+      "descriptionZh": "面向视觉-语言模型自生成幻觉的词级检测基准：来自五个源数据集、十类问题的 1,500 个共享图像-问题对（AI 生成图像与自然图像各半），由六个异构 VLM 原生作答，得到 9,000 条未经修改的回复，共标注 87,471 个词单元（二值标签与字符区间）。支持基于生成模型隐藏状态的探针检测器和基于 VLM 的检测器，提供逐模型评测以及无需目标标签的跨模型检测器迁移协议；报告词级 F1、精确率、召回率、准确率、AUROC 和 AP。附带八种探针基线以及 OmniProbe 和 OmniDetect（共享的后训练 VLM 检测器）。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2611.40884 (HalluWord: A Benchmark for Word-Level Detection of Self-Generated Hallucinations in Vision-Language Models; submitted 2026-11-30); GitHub Spell-shi/HalluWord (public; benchmark/ questions.jsonl, responses.jsonl, download_images.py; probe_methods/, vlm_methods/; no LICENSE file); HF datasets SnowRainsdy/HalluWord (public, not gated, test split only, no license on card). Images come from five upstream datasets. The paper's training responses are not publicly released, so not dual-listed; OmniDetect not listed as a Model. Hallucination detection, truthfulness scope (cf. HallusionBench). Benchmark only. Added from issue #213."
+    },
+    {
+      "name": "EgoProof",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2612.04816",
+      "githubUrl": "https://github.com/chen-psi/EgoProof",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark for process-claim hallucination of multimodal LLMs in instruction-guided egocentric procedural video: does a model's judgment about what actually happened stay grounded in the video when the accompanying text instruction is neutral, helpful or misleading? 5,252 questions (5,010 multiple-choice, 242 temporal-localization) built from EgoOops, IMPACT and HoloAssist, each asked under four text conditions (21,008 requests per model), over four claim categories (Entity/Event, Role, State/Outcome, Contract). Introduces Dependency-Complete Accuracy (DCA), which also requires the supporting visual sub-questions to be right. Across 17 MLLMs misleading instructions raise selection of the designated wrong answer by 42.9-81.3 points, and seven hallucination-mitigation configurations reach at most 7.8% DCA.",
+      "descriptionZh": "衡量多模态大模型在指令引导的第一人称程序性视频中“过程声明幻觉”的基准：当配套文本指令为中性、有帮助或误导性时，模型对实际发生事件的判断能否始终以视频为依据？基于 EgoOops、IMPACT 和 HoloAssist 构建 5,252 道题（5,010 道多选题、242 道时间定位题），每题在四种文本条件下提问（每个模型 21,008 次请求），覆盖四类声明（实体/事件、角色、状态/结果、约定）。提出依赖完整准确率（DCA），要求支撑性的视觉子问题也须答对。在 17 个 MLLM 上，误导性指令使模型选择指定错误答案的比例提高 42.9–81.3 个百分点，七种幻觉缓解配置的 DCA 最高仅为 7.8%。",
+      "verificationNote": "Primary sources checked 2026-12-07: arXiv:2612.04816 (Did It Actually Happen? Benchmarking Hallucinations in Instruction-Guided Procedural Video Understanding; submitted 2026-12-03); GitHub chen-psi/EgoProof (public; egoproof/ package, scoring and DCA registry, baselines, results/; MIT LICENSE, LICENSE-DATA.md); HF datasets zhhchen/EgoProof (public, not gated, about 72 GB; license other, per-source terms of IMPACT, EgoOops and HoloAssist per DATA_NOTICE). Hallucination / grounding reliability, truthfulness scope (cf. HallusionBench). Benchmark only (evaluation questions; no training split). Added from issue #214."
     }
   ]
 }
