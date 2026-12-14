@@ -533,6 +533,16 @@
         "https://huggingface.co/datasets/Anonymous-SRR/SRR"
       ],
       "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "safeguide",
+      "name": "SafeGuide",
+      "status": "keep",
+      "reason": "Bilingual SFT data for LLM safety alignment that replaces bare refusals of unsafe queries with constructive positive guidance.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.15066"
+      ],
+      "reviewedAt": "2026-12-14"
     }
   ]
 }

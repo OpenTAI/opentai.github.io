@@ -1050,6 +1050,12 @@
       "status": "keep",
       "reason": "Kept: official HF release ships a 6,169-example SFT train split with safety chain-of-thought targets for situational risk reasoning in VLMs, with a documented LoRA fine-tuning recipe. Dataset only. Added from issue #212.",
       "sourceUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR"
+    },
+    {
+      "name": "SafeGuide",
+      "status": "keep",
+      "reason": "Kept: official GitHub release ships a 10k-sample SFT training file (data/SafeGuide_train_10k.jsonl) for LLM safety alignment toward positive guidance, and the paper fine-tunes Llama-3.1 and Qwen3 on SafeGuide; partial release (full 150k set promised upon acceptance). Dataset only. Added from issue #219.",
+      "sourceUrl": "https://github.com/qing-yuan233/SafeGuide/tree/main/data"
     }
   ]
 }

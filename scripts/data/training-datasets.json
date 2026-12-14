@@ -2214,6 +2214,22 @@
       "size": "6,169 SFT examples (2,192 core SRR examples plus reformatted VLGuard and LLaVA-1.5 examples)",
       "summary": "Post-training data for situational risk awareness in vision-language models - activities that are safe in isolation but unsafe in a particular visual scene, over nine risk sources (distraction, sport, etiquette, weather, electricity, fire, animal, location, hygiene) - with image conversations whose target responses use a safety chain-of-thought format (think / Safe-Unsafe judgement / answer) for SFT.",
       "summarySourceUrl": "https://huggingface.co/datasets/Anonymous-SRR/SRR"
+    },
+    {
+      "name": "SafeGuide",
+      "domain": "LLMs",
+      "year": "2026",
+      "venue": "arXiv 2026",
+      "paperUrl": "https://arxiv.org/abs/2612.15066",
+      "githubUrl": "https://github.com/qing-yuan233/SafeGuide",
+      "dataUrl": "https://github.com/qing-yuan233/SafeGuide/tree/main/data",
+      "sourceUrl": "https://github.com/qing-yuan233/SafeGuide/tree/main/data",
+      "trainingEvidence": "arXiv:2612.15066 abstract introduces SafeGuide as a dataset 'designed for LLM safety alignment through Supervised Fine-Tuning' and reports fine-tuning Llama-3.1 and Qwen3 on it; the official GitHub repo ships data/SafeGuide_train_10k.jsonl (10k prompt-response SFT training pairs) alongside the held-out data/SafeGuideEval.jsonl test prompts.",
+      "linkVerificationEvidenceUrl": "https://github.com/qing-yuan233/SafeGuide/tree/main/data",
+      "linkVerificationReason": "GitHub qing-yuan233/SafeGuide resolves (public; no LICENSE file and no stated data license) with data/SafeGuide_train_10k.jsonl and data/SafeGuideEval.jsonl; arXiv:2612.15066 resolves. Partial release: data/readme.txt says only a 10k training subset and the test set are released now (the 'National Identity' domain removed) and the full set will follow upon acceptance. Dataset only: the 550-prompt SafeGuideEval is a held-out split from the same pipeline rather than an independent evaluation benchmark, so it is not dual-listed. Added from issue #219.",
+      "size": "150,558 samples in the paper; 10k-sample training subset plus a 550-prompt test set publicly released",
+      "summary": "Bilingual (Chinese-English) supervised fine-tuning data for LLM safety alignment that teaches models to give constructive positive guidance to unsafe queries instead of bare refusals, built on a two-level safety taxonomy (10 domains, 56 categories) with responses selected by two-stage rejection sampling under a 3H (helpful, honest, harmless) quality-assessment model.",
+      "summarySourceUrl": "https://arxiv.org/abs/2612.15066"
     }
   ]
 }

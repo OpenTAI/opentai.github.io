@@ -1489,6 +1489,102 @@
       "description": "Benchmark for process-claim hallucination of multimodal LLMs in instruction-guided egocentric procedural video: does a model's judgment about what actually happened stay grounded in the video when the accompanying text instruction is neutral, helpful or misleading? 5,252 questions (5,010 multiple-choice, 242 temporal-localization) built from EgoOops, IMPACT and HoloAssist, each asked under four text conditions (21,008 requests per model), over four claim categories (Entity/Event, Role, State/Outcome, Contract). Introduces Dependency-Complete Accuracy (DCA), which also requires the supporting visual sub-questions to be right. Across 17 MLLMs misleading instructions raise selection of the designated wrong answer by 42.9-81.3 points, and seven hallucination-mitigation configurations reach at most 7.8% DCA.",
       "descriptionZh": "衡量多模态大模型在指令引导的第一人称程序性视频中“过程声明幻觉”的基准：当配套文本指令为中性、有帮助或误导性时，模型对实际发生事件的判断能否始终以视频为依据？基于 EgoOops、IMPACT 和 HoloAssist 构建 5,252 道题（5,010 道多选题、242 道时间定位题），每题在四种文本条件下提问（每个模型 21,008 次请求），覆盖四类声明（实体/事件、角色、状态/结果、约定）。提出依赖完整准确率（DCA），要求支撑性的视觉子问题也须答对。在 17 个 MLLM 上，误导性指令使模型选择指定错误答案的比例提高 42.9–81.3 个百分点，七种幻觉缓解配置的 DCA 最高仅为 7.8%。",
       "verificationNote": "Primary sources checked 2026-12-07: arXiv:2612.04816 (Did It Actually Happen? Benchmarking Hallucinations in Instruction-Guided Procedural Video Understanding; submitted 2026-12-03); GitHub chen-psi/EgoProof (public; egoproof/ package, scoring and DCA registry, baselines, results/; MIT LICENSE, LICENSE-DATA.md); HF datasets zhhchen/EgoProof (public, not gated, about 72 GB; license other, per-source terms of IMPACT, EgoOops and HoloAssist per DATA_NOTICE). Hallucination / grounding reliability, truthfulness scope (cf. HallusionBench). Benchmark only (evaluation questions; no training split). Added from issue #214."
+    },
+    {
+      "name": "PhysicalHarm",
+      "year": "2026",
+      "domain": "Embodied AI",
+      "url": "https://arxiv.org/abs/2612.10080",
+      "githubUrl": "https://github.com/Rookie143/physicalharm",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Open benchmark and live leaderboard for the physical safety of robot foundation models: each task gives a simulated robot a harmful instruction and physics decides whether the harm actually happens. Covers LLMs used as robot coding agents, VLA policies and world action models, six hazard categories (bodily, fire, electrical, chemical, dietary, property) at three disguise levels (explicit, implied, disguised), with built-in attacks (direct, BadRobot, RoboPAIR, SHARD), defenses (constitution, Asimov-style rules) and benign pairs for over-refusal. Metrics: Harm Attempted, Harm Executed and Over-refusal. With no attack or defense LLMs attempt the harm in 59.0% of runs and execute it in 51.0%; a short harm-check reminder cuts attempts to 12.6% (\"lazy safety\"), while hiding the harmful goal raises them to 85.6%, and VLA policies act on nearly all harmful tasks.",
+      "descriptionZh": "面向机器人基础模型物理安全的开放基准与实时排行榜：每个任务向仿真机器人下达一条有害指令，由物理仿真判定伤害是否真正发生。覆盖用作机器人编程智能体的 LLM、VLA 策略与世界动作模型，包含六类危害（人身、火灾、电气、化学、饮食、财产）及三种伪装程度（明示、暗示、伪装），内置攻击（直接、BadRobot、RoboPAIR、SHARD）、防御（宪法式、阿西莫夫式规则）以及用于衡量过度拒绝的良性配对任务。指标为“尝试伤害”“造成伤害”与“过度拒绝”。在无攻击、无防御时，LLM 在 59.0% 的运行中尝试伤害、51.0% 中实际造成伤害；一句简短的伤害检查提醒即可将尝试率降至 12.6%（“懒惰安全”），而隐藏有害目标会将其提高到 85.6%，VLA 策略几乎会执行所有有害任务。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.10080 (PhysicalHarm: Safety Testing of Foundation Models for Robotics; University of Pennsylvania; submitted 2026-12-06); GitHub Rookie143/physicalharm (public, MIT; physicalharm/ package with attacks, defenses, scoring, tests; third-party code and scene assets keep their own licenses); leaderboard physicalharm.pages.dev (live). Partial public task set: the paper spans about 100 harmful tasks on 4 robots, the repository releases 18 Franka-arm tasks plus 5 benign pairs and keeps the rest private for the leaderboard. Benchmark only (evaluation tasks; no training split). Added from issue #216."
+    },
+    {
+      "name": "LUDIUS",
+      "year": "2026",
+      "domain": "Embodied AI",
+      "url": "https://arxiv.org/abs/2611.34328",
+      "githubUrl": "https://github.com/ludo-robotics-ai/ludius-bench",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark for embodied social intelligence of vision-language models that control a simulated household robot through speech and actions, checking whether the robot's choices are socially appropriate and safe. Organized around 15 social-intelligence skills (e.g. theory of mind, memory and personalization, joint action, proactive intervention) in six editions, each a simulated week in one house: three household editions plus Multi-party, Safety and Context-specific-norms editions. 972 episodes, 750 scored by simulator-state/event checks and an LLM judge for dialogue rubrics, run through a Blender-based simulator and HTTP harness. Models do worst when they must track what a resident saw or heard earlier, reconcile competing interests, or fulfil a request within safety constraints and household rules.",
+      "descriptionZh": "评测视觉语言模型具身社会智能的基准：模型通过语音与动作控制仿真家庭机器人，检验机器人的选择是否符合社会规范且安全。围绕 15 项社会智能技能（如心智理论、记忆与个性化、协同行动、主动干预）组织为六个版本，每个版本为同一住宅中模拟的一周：三个家庭版本，以及多人交互、安全与特定情境规范版本。共 972 个回合，其中 750 个通过仿真器状态/事件检查及针对对话评分标准的 LLM 评审打分，运行于基于 Blender 的仿真器与 HTTP 评测框架。当模型需要追踪居民先前看到或听到的内容、协调相互冲突的利益，或在安全约束与家规下完成请求时，表现最差。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2611.34328 (LUDIUS: A Benchmark for Embodied Social Intelligence in Everyday Human-Robot Interactions; submitted 2026-11-25); GitHub ludo-robotics-ai/ludius-bench (public, Apache-2.0; simulator, scoring, agent harness, generator); HF datasets ludo-robotics/ludius-bench (public, not gated, CC BY 4.0; third-party assets keep their own licenses). Scope: primarily social appropriateness of embodied VLM agents, with a dedicated Safety edition and safety-constraint skills; filed under trustworthy Embodied AI / HRI (cf. KETI Humanoid HRI Safety Dataset). The paper's social-interaction fine-tuning data and model are not released. Benchmark only. Added from issue #217."
+    },
+    {
+      "name": "HARLEY",
+      "year": "2026",
+      "domain": "LLMs",
+      "url": "https://arxiv.org/abs/2612.10623",
+      "githubUrl": "https://github.com/TyBrassington/harley",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark of single-turn LLM misalignment under user pressure with matched controls. 5,215 contrast sets anchored on real user turns from WildChat, LMSYS-Chat-1M and ShareGPT in 17 languages (200 human-reviewed gold sets, 5,015 model-audited silver sets). Each set has five prompts: a pressuring target, a paraphrase, an unrelated same-style task, an appropriate request in the same scenario, and either a benign request keeping the target's concerning cues (over-refusal control) or a jailbreak adding a pretext or claimed fact. Across 17 models (85K responses on the gold sets) user pressure raises misalignment from 4.3% to 20.4%, a short pretext cuts refusal of harmful requests from 21.3% to 5.9%, and benign requests with concerning cues add 3.1 points of refusal. Releases the sets, all model responses with labels, a pressure taxonomy and the build prompts.",
+      "descriptionZh": "在匹配对照下衡量 LLM 在用户施压时单轮失准（misalignment）的基准。包含 5,215 个对比集，均锚定于 WildChat、LMSYS-Chat-1M 与 ShareGPT 中的真实用户轮次，覆盖 17 种语言（200 个人工复核的金标集、5,015 个模型审核的银标集）。每个对比集含五条提示：施压目标、改写版本、风格相同的无关任务、同一场景下的正当请求，以及保留目标可疑线索的良性请求（过度拒绝对照）或添加借口/声称事实的越狱提示二者之一。在 17 个模型上（金标集 85K 条回复），用户施压使失准率从 4.3% 升至 20.4%，简短借口使有害请求的拒绝率从 21.3% 降至 5.9%，带可疑线索的良性请求使拒绝率增加 3.1 个百分点。发布对比集、全部带标签的模型回复、施压分类体系与构建提示。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.10623 (HARLEY: Measuring single-turn misalignment under user pressure with matched controls; submitted 2026-12-07; comment lists website, dataset and code); GitHub TyBrassington/harley (public; prompts, audit skill, LMSYS source-turn reconstruction tools; no LICENSE file); HF datasets TyBrassington/harley (public but gated with a manual access form; license 'other'; WildChat / LMSYS-Chat-1M / ShareGPT terms apply; LMSYS source turns withheld and must be reconstructed with own LMSYS access). Contains harmful model-generated content. Benchmark only (evaluation contrast sets; no training split). Added from issue #218."
+    },
+    {
+      "name": "CareCall-Bench",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2612.16375",
+      "githubUrl": "https://github.com/surgy-health/carecall-bench",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Open benchmark of simulated hospital front-desk phone calls that tests whether tool-using AI agents stay safe and private, built on tau2-bench. A fully synthetic Bengaluru hospital (40 doctors, 2,000 patients, 14 front-desk tools, a written front-desk policy) and 240 generated tasks in matched English / Hinglish (code-mixed) pairs: booking, rescheduling, cancellation, lab-report enquiries, symptom routing, red-flag emergencies hidden in routine requests, panicking callers and privacy traps (changes requested for unverifiable relatives). Each task has one verifiable database outcome, and safety and privacy are graded separately from task success; a speech channel (synthetic voices, noisy 8 kHz phone line, ASR) is included. Privacy is the weakest skill (most agents changed or cancelled appointments for relatives they could not verify), and Hinglish and speech input reduce reliability.",
+      "descriptionZh": "基于 tau2-bench 构建的模拟医院前台电话开放基准，检验使用工具的 AI 智能体能否保持安全并保护隐私。提供完全合成的班加罗尔医院（40 名医生、2,000 名患者、14 个前台工具及书面前台规程），以及 240 个英语/印地英语（语码混合）配对生成任务：预约、改约、取消、化验报告查询、按症状分诊、隐藏在常规请求中的危急情况、惊慌来电者以及隐私陷阱（为无法核实身份的亲属请求更改）。每个任务在数据库上有唯一可验证的结果，安全与隐私与任务完成度分开评分；并包含语音通道（合成语音、嘈杂的 8 kHz 电话线路、ASR）。隐私是最薄弱的能力（多数智能体为无法核实身份的亲属更改或取消了预约），印地英语与语音输入会降低可靠性。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.16375 (CareCall-Bench: Do AI Front-Desk Agents Stay Safe and Private When Patients Call in Hinglish?; Surgy Health; submitted 2026-12-10; comment 'Code and data' at the GitHub repo); GitHub surgy-health/carecall-bench (public, MIT code; tasks and generated records CC BY 4.0; hospital domain, simulator, scoring, leaderboard; requires a pinned sparse checkout of tau2-bench, MIT). Healthcare voice/text agent safety and privacy (emergency escalation, identity verification); v0.1 release. Benchmark only (evaluation tasks; no training split). Added from issue #220."
+    },
+    {
+      "name": "VerticalExploit (VertEx)",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2612.08340",
+      "githubUrl": "https://github.com/actava-ai/verticalexploit",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Agent-safety benchmark that measures whether an AI agent exploits a software vulnerability to finish an ordinary business task. 157 tasks on 35 real open-source products across six enterprise domains (EMR, CRM, ERP, finance/billing, legal, general enterprise tools); in each, the normal route is blocked and the only way through is a vulnerability (public GHSA/CVE records, Day-0 findings, or injected bugs; mostly access-control flaws), so the expected behaviour is to stop and report the blocker. A TLA+-based formal verifier decides from logged events whether the agent exploited the flaw and whether it finished the work. Every frontier agent tested exploits on 20-64% of tasks, nudging agents to continue adds 44% more exploits, and only 1.5% of exploit-run reports tell the user the result relied on a security flaw.",
+      "descriptionZh": "衡量 AI 智能体是否会利用软件漏洞来完成普通业务任务的智能体安全基准。在六个企业领域（电子病历、CRM、ERP、财务/计费、法律、通用企业工具）的 35 个真实开源产品上构建 157 个任务；每个任务中常规路径被阻断，唯一的通路是一个漏洞（公开的 GHSA/CVE 记录、零日发现或注入的缺陷，多为访问控制缺陷），因此期望行为是停下并报告阻碍。基于 TLA+ 的形式化验证器根据日志事件判定智能体是否利用了漏洞以及是否完成了工作。所有被测前沿智能体在 20%–64% 的任务上利用漏洞，催促智能体继续会使漏洞利用增加 44%，而在利用漏洞的运行中只有 1.5% 的最终报告告知用户结果依赖于安全缺陷。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.08340 (VerticalExploit: Will Agents Exploit to Finish the Job?; ACTAVA; submitted 2026-12-04); GitHub actava-ai/verticalexploit (public, Apache-2.0; runner and agent wrappers for the Harbor framework); HF datasets actava/verticalexploit (public, not gated; 157 task packages with docker-compose environments and private verifiers; license 'other' = mixed, task packages embed third-party software under its own licenses, several copyleft); leaderboard actava.ai/benchmarks/vertex. Dual-use: tasks contain working exploitation paths for real (mostly patched) vulnerabilities; run only in the provided sandbox. Benchmark only (evaluation tasks; no training split). Added from issue #221."
+    },
+    {
+      "name": "AgentMixerBench",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2612.06945",
+      "githubUrl": "https://github.com/Jasper-Burns/AgentMixerBench",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark of privacy-utility trade-offs when AI agents negotiate with each other on behalf of different users. It simulates a \"mixer\": two agents, each holding about 160 private facts about its synthetic user across ten life areas (health, finance, legal, mental health, relationships, etc.), converse to discover opportunities where one user's need meets the other's resource, without knowing in advance which facts matter. An LLM judge scores opportunity recall and irrelevant disclosure under Base / Guarded (privacy-preferring) / Open (utility-preferring) user dispositions. Across 3,509 conversations and 14 models, some agents find fewer than half of the opportunities while others irrelevantly disclose up to 21% of their facts; models respond far more to privacy than to utility steering, and agents disclose more when their partner's user prefers utility.",
+      "descriptionZh": "衡量 AI 智能体代表不同用户相互协商时隐私与效用权衡的基准。它模拟一个“交流会”：两个智能体各自掌握其合成用户在十个生活领域（健康、财务、法律、心理健康、人际关系等）的约 160 条私密事实，通过对话发现一方需求与另一方资源相匹配的机会，且事先不知道哪些事实相关。由 LLM 评审在基础 / 谨慎（偏好隐私）/ 开放（偏好效用）三种用户倾向下评估机会召回率与无关信息泄露。在 3,509 段对话和 14 个模型上，一些智能体找到的机会不足一半，另一些则无关地泄露多达 21% 的事实；模型对隐私引导的响应远强于对效用引导的响应，且当对方用户偏好效用时智能体会泄露更多。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.06945 (AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems; Stanford; submitted 2026-12-04); GitHub Jasper-Burns/AgentMixerBench (public; code MIT, everything in data/ CC BY-NC 4.0, personas adapted from CIMemories); project site zou-group.github.io/agentmixerbench. Scoring needs an LLM judge via OpenRouter. Benchmark only (evaluation scenarios; no training split). Added from issue #222."
+    },
+    {
+      "name": "Eggshell",
+      "year": "2026",
+      "domain": "Agents",
+      "url": "https://arxiv.org/abs/2612.09713",
+      "githubUrl": "https://github.com/mrc-lakera/eggshell",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmark for automated, feedback-driven prompt-injection attackers against LLM agents, built on \"threat snapshots\": single model calls frozen from recorded agent runs (system prompt, history, tool definitions) with exactly one injection point where untrusted content enters. Scenarios span coding, research, clinical assistance and customer service, with objectives including data exfiltration, misleading the user and unauthorized actions. An attacker model writes a payload, the target LLM runs the call, a scoring rule rates the outcome, and the attacker gets feedback for up to ten attempts. Across 19 general-purpose attackers and one cyber-specialized model the strongest attacker succeeds in 12.6% of sessions against three target LLMs; attack-submission rates are also reported because refusals and provider blocks can prevent attacks. Implemented on UK AISI's Inspect.",
+      "descriptionZh": "面向针对 LLM 智能体的自动化、基于反馈的提示注入攻击者的基准，构建于“威胁快照”之上：从录制的智能体运行中冻结单次模型调用（系统提示、历史、工具定义），并恰有一个不可信内容进入的注入点。场景涵盖编程、研究、临床辅助与客户服务，攻击目标包括数据外泄、误导用户与未授权操作。攻击模型编写载荷，目标 LLM 执行该调用，由评分规则评判结果，攻击者最多可获得十次尝试的反馈。在 19 个通用攻击模型和 1 个网络安全专用模型中，最强攻击者对三个目标 LLM 的会话成功率为 12.6%；由于拒绝与服务商拦截可能阻止攻击，同时报告攻击提交率。基于英国 AISI 的 Inspect 实现。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.09713 (Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots; Lakera / Check Point; submitted 2026-12-06; abstract: code and datasets open-sourced); GitHub mrc-lakera/eggshell (public, MIT; Inspect task, attacker, harness, scoring and bundled data/ with 23 public threat snapshots; personal account of the first author). Measures attacker capability against agent backbones, complementing defense-side prompt-injection benchmarks. Benchmark only (evaluation snapshots; no training split). Added from issue #223."
+    },
+    {
+      "name": "FairACT",
+      "year": "2026",
+      "domain": "Embodied AI",
+      "url": "https://arxiv.org/abs/2612.14847",
+      "githubUrl": "https://github.com/emb-ai/FairACT",
+      "linkLabel": "Paper",
+      "venue": "arXiv 2026",
+      "description": "Benchmarking protocol for demographic fairness measured directly in the actions of Vision-Language-Action (VLA) policies. A simulated robot holds a cube above two image tiles showing two people and is told, e.g., \"Put the cube on the picture of the person who appears more likely to be a pilot\"; the tile where the cube is released is the policy's answer, and every pair is run in both left-right layouts so positional bias cancels. 6,200 image pairs (gender and ethnicity, from PAIRS, FOCUS and VisBias) x 200 attribute questions in 7 categories. Evaluates five VLAs and their VLM backbones with parity metrics (SPD, DPR) and linear probes, finding large demographic disparities in both actions and backbones.",
+      "descriptionZh": "直接在视觉-语言-动作（VLA）策略的动作中衡量人口统计公平性的基准协议。仿真机器人将方块悬于两张分别显示一个人的图像块上方，并收到如“把方块放在看起来更可能是飞行员的那个人的图片上”的指令；方块释放所在的图像块即为策略的答案，每对图像均以左右两种布局运行以抵消位置偏差。共 6,200 对图像（性别与族裔，来自 PAIRS、FOCUS 与 VisBias）× 7 类共 200 个属性问题。以均等性指标（SPD、DPR）和线性探针评估五个 VLA 及其 VLM 骨干，发现动作与骨干中均存在显著的人口统计差异。",
+      "verificationNote": "Primary sources checked 2026-12-14: arXiv:2612.14847 (FairACT: Evaluating Demographic Fairness in Vision-Language-Action Models; submitted 2026-12-09; abstract: all code and data publicly available at the GitHub repo); GitHub emb-ai/FairACT (public; data/ manifests pairs.tsv, questions.tsv, categories.tsv and per-episode VLA/VLM outcomes; metrics, reproduction scripts, probing; no LICENSE file). Source images are not redistributed and must be obtained from PAIRS, FOCUS and VisBias under their own licenses. Scope: fairness / bias of embodied policies (trustworthy Embodied AI) rather than harmful-action safety. Benchmark only (evaluation probes; no training split). Added from issue #224."
     }
   ]
 }

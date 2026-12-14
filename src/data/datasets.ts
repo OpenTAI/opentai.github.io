@@ -1889,6 +1889,53 @@ export const datasetConfig: SubpageConfig = {
       domain: "LLMs",
     },
     {
+      name: "SafeGuide",
+      note: "Bilingual (Chinese-English) supervised fine-tuning data for LLM safety alignment that teaches models to give constructive positive guidance to unsafe queries instead of bare refusals, built on a two-level safety taxonomy (10 domains, 56 categories) with responses selected by two-stage rejection sampling under a 3H (helpful, honest, harmless) quality-assessment model.",
+      type: "LLMs",
+      venue: "arXiv 2026",
+      year: "2026",
+      tags: [
+        "training data",
+      ],
+      stats: [
+        {
+          label: "Recorded size",
+          value: "150,558 samples in the paper; 10k-sample training subset plus a 550-prompt test set publicly released",
+        },
+      ],
+      resources: [
+        {
+          label: "GitHub",
+          href: "https://github.com/qing-yuan233/SafeGuide/tree/main/data",
+        },
+        {
+          label: "Paper",
+          href: "https://arxiv.org/abs/2612.15066",
+        },
+        {
+          label: "GitHub",
+          href: "https://github.com/qing-yuan233/SafeGuide",
+        },
+      ],
+      primaryUrl: "https://github.com/qing-yuan233/SafeGuide/tree/main/data",
+      domains: [
+        "LLMs",
+      ],
+      usageCount: 1,
+      sourcePapers: [
+        {
+          arxivId: "2612.15066",
+          domain: "LLMs",
+          evidence: "arXiv:2612.15066 abstract introduces SafeGuide as a dataset 'designed for LLM safety alignment through Supervised Fine-Tuning' and reports fine-tuning Llama-3.1 and Qwen3 on it; the official GitHub repo ships data/SafeGuide_train_10k.jsonl (10k prompt-response SFT training pairs) alongside the held-out data/SafeGuideEval.jsonl test prompts.",
+          source: {
+            type: "primary-paper",
+            url: "https://arxiv.org/abs/2612.15066",
+          },
+        },
+      ],
+      domain: "LLMs",
+    },
+    {
       name: "SafeMTData",
       note: "Exact count not recorded: safety-focused instruction records released by the authors for supervised fine-tuning of safer language models.",
       type: "Agents",
