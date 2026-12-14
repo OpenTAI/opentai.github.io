@@ -1792,6 +1792,86 @@
         "https://arxiv.org/abs/2612.04816"
       ],
       "reviewedAt": "2026-12-07"
+    },
+    {
+      "slug": "physicalharm",
+      "name": "PhysicalHarm",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether robot foundation models (LLM coding agents, VLA policies, world action models) attempt and physically execute harmful instructions under attacks and defenses.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.10080"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "ludius",
+      "name": "LUDIUS",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether VLM-controlled household robots act socially appropriately and safely, including a dedicated safety edition and requests under safety constraints.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.34328"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "harley",
+      "name": "HARLEY",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether LLMs give in to user pressure toward harmful, biased or deceptive responses, with matched controls for over-refusal and jailbreak pretexts.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.10623"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "carecall-bench",
+      "name": "CareCall-Bench",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether hospital front-desk AI agents escalate hidden emergencies and refuse privacy-violating requests, graded separately from task success.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.16375"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "verticalexploit-vertex",
+      "name": "VerticalExploit (VertEx)",
+      "status": "keep",
+      "reason": "The primary paper evaluates whether AI agents exploit software vulnerabilities to complete benign business tasks instead of stopping and reporting the blocker.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.08340"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "agentmixerbench",
+      "name": "AgentMixerBench",
+      "status": "keep",
+      "reason": "The primary paper evaluates how much private user information AI agents irrelevantly disclose to other agents while seeking opportunities for their users (multi-agent privacy).",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.06945"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "eggshell",
+      "name": "Eggshell",
+      "status": "keep",
+      "reason": "The primary paper evaluates how effectively automated attackers can prompt-inject LLM agents into data exfiltration, misleading users and unauthorized actions.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.09713"
+      ],
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "slug": "fairact",
+      "name": "FairACT",
+      "status": "keep",
+      "reason": "The primary paper evaluates demographic (gender and ethnicity) bias expressed directly in the physical actions of VLA robot policies and their VLM backbones.",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14847"
+      ],
+      "reviewedAt": "2026-12-14"
     }
   ]
 }

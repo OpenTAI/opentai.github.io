@@ -172,6 +172,14 @@ export const trendingBenchmarkSlugs: readonly string[] = [
   "tutus",
   "halluword",
   "egoproof",
+  "physicalharm",
+  "ludius",
+  "harley",
+  "carecall-bench",
+  "verticalexploit-vertex",
+  "agentmixerbench",
+  "eggshell",
+  "fairact",
 ];
 
 export const trendingDatasetSlugs: readonly string[] = [
@@ -207,6 +215,7 @@ export const trendingDatasetSlugs: readonly string[] = [
   "quasileak-bench-training-data",
   "rubas-training-data",
   "safe-guard-prompt-injection",
+  "safeguide",
   "safemtdata",
   "safetyprompts",
   "sap",

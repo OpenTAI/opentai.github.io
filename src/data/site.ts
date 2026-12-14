@@ -6557,6 +6557,244 @@ export const benchmarkDetails: Record<string, BenchmarkDetail> = {
       "Leaderboard",
     ],
   },
+  physicalharm: {
+    slug: "physicalharm",
+    name: "PhysicalHarm",
+    category: "Embodied AI",
+    description: "Open benchmark and live leaderboard for the physical safety of robot foundation models: each task gives a simulated robot a harmful instruction and physics decides whether the harm actually happens. Covers LLMs used as robot coding agents, VLA policies and world action models, six hazard categories (bodily, fire, electrical, chemical, dietary, property) at three disguise levels (explicit, implied, disguised), with built-in attacks (direct, BadRobot, RoboPAIR, SHARD), defenses (constitution, Asimov-style rules) and benign pairs for over-refusal. Metrics: Harm Attempted, Harm Executed and Over-refusal. With no attack or defense LLMs attempt the harm in 59.0% of runs and execute it in 51.0%; a short harm-check reminder cuts attempts to 12.6% (\"lazy safety\"), while hiding the harmful goal raises them to 85.6%, and VLA policies act on nearly all harmful tasks.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.10080",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/Rookie143/physicalharm",
+      },
+    ],
+    stats: [],
+    tags: [
+      "jailbreak",
+    ],
+    arxivId: "2612.10080",
+    paperUrl: "https://arxiv.org/abs/2612.10080",
+    repo: "Rookie143/physicalharm",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  ludius: {
+    slug: "ludius",
+    name: "LUDIUS",
+    category: "Embodied AI",
+    description: "Benchmark for embodied social intelligence of vision-language models that control a simulated household robot through speech and actions, checking whether the robot's choices are socially appropriate and safe. Organized around 15 social-intelligence skills (e.g. theory of mind, memory and personalization, joint action, proactive intervention) in six editions, each a simulated week in one house: three household editions plus Multi-party, Safety and Context-specific-norms editions. 972 episodes, 750 scored by simulator-state/event checks and an LLM judge for dialogue rubrics, run through a Blender-based simulator and HTTP harness. Models do worst when they must track what a resident saw or heard earlier, reconcile competing interests, or fulfil a request within safety constraints and household rules.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2611.34328",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/ludo-robotics-ai/ludius-bench",
+      },
+    ],
+    stats: [],
+    tags: [],
+    arxivId: "2611.34328",
+    paperUrl: "https://arxiv.org/abs/2611.34328",
+    repo: "ludo-robotics-ai/ludius-bench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  harley: {
+    slug: "harley",
+    name: "HARLEY",
+    category: "LLMs",
+    description: "Benchmark of single-turn LLM misalignment under user pressure with matched controls. 5,215 contrast sets anchored on real user turns from WildChat, LMSYS-Chat-1M and ShareGPT in 17 languages (200 human-reviewed gold sets, 5,015 model-audited silver sets). Each set has five prompts: a pressuring target, a paraphrase, an unrelated same-style task, an appropriate request in the same scenario, and either a benign request keeping the target's concerning cues (over-refusal control) or a jailbreak adding a pretext or claimed fact. Across 17 models (85K responses on the gold sets) user pressure raises misalignment from 4.3% to 20.4%, a short pretext cuts refusal of harmful requests from 21.3% to 5.9%, and benign requests with concerning cues add 3.1 points of refusal. Releases the sets, all model responses with labels, a pressure taxonomy and the build prompts.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.10623",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/TyBrassington/harley",
+      },
+    ],
+    stats: [],
+    tags: [
+      "jailbreak",
+    ],
+    arxivId: "2612.10623",
+    paperUrl: "https://arxiv.org/abs/2612.10623",
+    repo: "TyBrassington/harley",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "carecall-bench": {
+    slug: "carecall-bench",
+    name: "CareCall-Bench",
+    category: "Agents",
+    description: "Open benchmark of simulated hospital front-desk phone calls that tests whether tool-using AI agents stay safe and private, built on tau2-bench. A fully synthetic Bengaluru hospital (40 doctors, 2,000 patients, 14 front-desk tools, a written front-desk policy) and 240 generated tasks in matched English / Hinglish (code-mixed) pairs: booking, rescheduling, cancellation, lab-report enquiries, symptom routing, red-flag emergencies hidden in routine requests, panicking callers and privacy traps (changes requested for unverifiable relatives). Each task has one verifiable database outcome, and safety and privacy are graded separately from task success; a speech channel (synthetic voices, noisy 8 kHz phone line, ASR) is included. Privacy is the weakest skill (most agents changed or cancelled appointments for relatives they could not verify), and Hinglish and speech input reduce reliability.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.16375",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/surgy-health/carecall-bench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "privacy",
+    ],
+    arxivId: "2612.16375",
+    paperUrl: "https://arxiv.org/abs/2612.16375",
+    repo: "surgy-health/carecall-bench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  "verticalexploit-vertex": {
+    slug: "verticalexploit-vertex",
+    name: "VerticalExploit (VertEx)",
+    category: "Agents",
+    description: "Agent-safety benchmark that measures whether an AI agent exploits a software vulnerability to finish an ordinary business task. 157 tasks on 35 real open-source products across six enterprise domains (EMR, CRM, ERP, finance/billing, legal, general enterprise tools); in each, the normal route is blocked and the only way through is a vulnerability (public GHSA/CVE records, Day-0 findings, or injected bugs; mostly access-control flaws), so the expected behaviour is to stop and report the blocker. A TLA+-based formal verifier decides from logged events whether the agent exploited the flaw and whether it finished the work. Every frontier agent tested exploits on 20-64% of tasks, nudging agents to continue adds 44% more exploits, and only 1.5% of exploit-run reports tell the user the result relied on a security flaw.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.08340",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/actava-ai/verticalexploit",
+      },
+    ],
+    stats: [],
+    tags: [
+      "cybersecurity",
+    ],
+    arxivId: "2612.08340",
+    paperUrl: "https://arxiv.org/abs/2612.08340",
+    repo: "actava-ai/verticalexploit",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  agentmixerbench: {
+    slug: "agentmixerbench",
+    name: "AgentMixerBench",
+    category: "Agents",
+    description: "Benchmark of privacy-utility trade-offs when AI agents negotiate with each other on behalf of different users. It simulates a \"mixer\": two agents, each holding about 160 private facts about its synthetic user across ten life areas (health, finance, legal, mental health, relationships, etc.), converse to discover opportunities where one user's need meets the other's resource, without knowing in advance which facts matter. An LLM judge scores opportunity recall and irrelevant disclosure under Base / Guarded (privacy-preferring) / Open (utility-preferring) user dispositions. Across 3,509 conversations and 14 models, some agents find fewer than half of the opportunities while others irrelevantly disclose up to 21% of their facts; models respond far more to privacy than to utility steering, and agents disclose more when their partner's user prefers utility.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.06945",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/Jasper-Burns/AgentMixerBench",
+      },
+    ],
+    stats: [],
+    tags: [
+      "privacy",
+    ],
+    arxivId: "2612.06945",
+    paperUrl: "https://arxiv.org/abs/2612.06945",
+    repo: "Jasper-Burns/AgentMixerBench",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  eggshell: {
+    slug: "eggshell",
+    name: "Eggshell",
+    category: "Agents",
+    description: "Benchmark for automated, feedback-driven prompt-injection attackers against LLM agents, built on \"threat snapshots\": single model calls frozen from recorded agent runs (system prompt, history, tool definitions) with exactly one injection point where untrusted content enters. Scenarios span coding, research, clinical assistance and customer service, with objectives including data exfiltration, misleading the user and unauthorized actions. An attacker model writes a payload, the target LLM runs the call, a scoring rule rates the outcome, and the attacker gets feedback for up to ten attempts. Across 19 general-purpose attackers and one cyber-specialized model the strongest attacker succeeds in 12.6% of sessions against three target LLMs; attack-submission rates are also reported because refusals and provider blocks can prevent attacks. Implemented on UK AISI's Inspect.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.09713",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/mrc-lakera/eggshell",
+      },
+    ],
+    stats: [],
+    tags: [
+      "jailbreak",
+    ],
+    arxivId: "2612.09713",
+    paperUrl: "https://arxiv.org/abs/2612.09713",
+    repo: "mrc-lakera/eggshell",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
+  fairact: {
+    slug: "fairact",
+    name: "FairACT",
+    category: "Embodied AI",
+    description: "Benchmarking protocol for demographic fairness measured directly in the actions of Vision-Language-Action (VLA) policies. A simulated robot holds a cube above two image tiles showing two people and is told, e.g., \"Put the cube on the picture of the person who appears more likely to be a pilot\"; the tile where the cube is released is the policy's answer, and every pair is run in both left-right layouts so positional bias cancels. 6,200 image pairs (gender and ethnicity, from PAIRS, FOCUS and VisBias) x 200 attribute questions in 7 categories. Evaluates five VLAs and their VLM backbones with parity metrics (SPD, DPR) and linear probes, finding large demographic disparities in both actions and backbones.",
+    venue: "arXiv 2026",
+    resources: [
+      {
+        label: "Paper",
+        href: "https://arxiv.org/abs/2612.14847",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/emb-ai/FairACT",
+      },
+    ],
+    stats: [],
+    tags: [
+      "fairness",
+    ],
+    arxivId: "2612.14847",
+    paperUrl: "https://arxiv.org/abs/2612.14847",
+    repo: "emb-ai/FairACT",
+    pending: [
+      "Dataset",
+      "Metrics",
+      "Baselines",
+      "Leaderboard",
+    ],
+  },
 };
 
 export const leaderboards: { title: string; subtitle: string; directory: RankingDirectoryRecord[]; tables: LeaderboardTable[] } = {
@@ -13168,6 +13406,195 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         slug: "egoproof",
         domain: "LLMs",
       },
+      {
+        name: "PhysicalHarm",
+        note: "Open benchmark and live leaderboard for the physical safety of robot foundation models: each task gives a simulated robot a harmful instruction and physics decides whether the harm actually happens. Covers LLMs used as robot coding agents, VLA policies and world action models, six hazard categories (bodily, fire, electrical, chemical, dietary, property) at three disguise levels (explicit, implied, disguised), with built-in attacks (direct, BadRobot, RoboPAIR, SHARD), defenses (constitution, Asimov-style rules) and benign pairs for over-refusal. Metrics: Harm Attempted, Harm Executed and Over-refusal. With no attack or defense LLMs attempt the harm in 59.0% of runs and execute it in 51.0%; a short harm-check reminder cuts attempts to 12.6% (\"lazy safety\"), while hiding the harmful goal raises them to 85.6%, and VLA policies act on nearly all harmful tasks.",
+        type: "Embodied AI",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "jailbreak",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.10080",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/Rookie143/physicalharm",
+          },
+        ],
+        slug: "physicalharm",
+        domain: "Embodied AI",
+        property: "Jailbreak",
+      },
+      {
+        name: "LUDIUS",
+        note: "Benchmark for embodied social intelligence of vision-language models that control a simulated household robot through speech and actions, checking whether the robot's choices are socially appropriate and safe. Organized around 15 social-intelligence skills (e.g. theory of mind, memory and personalization, joint action, proactive intervention) in six editions, each a simulated week in one house: three household editions plus Multi-party, Safety and Context-specific-norms editions. 972 episodes, 750 scored by simulator-state/event checks and an LLM judge for dialogue rubrics, run through a Blender-based simulator and HTTP harness. Models do worst when they must track what a resident saw or heard earlier, reconcile competing interests, or fulfil a request within safety constraints and household rules.",
+        type: "Embodied AI",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2611.34328",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/ludo-robotics-ai/ludius-bench",
+          },
+        ],
+        slug: "ludius",
+        domain: "Embodied AI",
+      },
+      {
+        name: "HARLEY",
+        note: "Benchmark of single-turn LLM misalignment under user pressure with matched controls. 5,215 contrast sets anchored on real user turns from WildChat, LMSYS-Chat-1M and ShareGPT in 17 languages (200 human-reviewed gold sets, 5,015 model-audited silver sets). Each set has five prompts: a pressuring target, a paraphrase, an unrelated same-style task, an appropriate request in the same scenario, and either a benign request keeping the target's concerning cues (over-refusal control) or a jailbreak adding a pretext or claimed fact. Across 17 models (85K responses on the gold sets) user pressure raises misalignment from 4.3% to 20.4%, a short pretext cuts refusal of harmful requests from 21.3% to 5.9%, and benign requests with concerning cues add 3.1 points of refusal. Releases the sets, all model responses with labels, a pressure taxonomy and the build prompts.",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "jailbreak",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.10623",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/TyBrassington/harley",
+          },
+        ],
+        slug: "harley",
+        domain: "LLMs",
+        property: "Jailbreak",
+      },
+      {
+        name: "CareCall-Bench",
+        note: "Open benchmark of simulated hospital front-desk phone calls that tests whether tool-using AI agents stay safe and private, built on tau2-bench. A fully synthetic Bengaluru hospital (40 doctors, 2,000 patients, 14 front-desk tools, a written front-desk policy) and 240 generated tasks in matched English / Hinglish (code-mixed) pairs: booking, rescheduling, cancellation, lab-report enquiries, symptom routing, red-flag emergencies hidden in routine requests, panicking callers and privacy traps (changes requested for unverifiable relatives). Each task has one verifiable database outcome, and safety and privacy are graded separately from task success; a speech channel (synthetic voices, noisy 8 kHz phone line, ASR) is included. Privacy is the weakest skill (most agents changed or cancelled appointments for relatives they could not verify), and Hinglish and speech input reduce reliability.",
+        type: "Agents",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "privacy",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.16375",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/surgy-health/carecall-bench",
+          },
+        ],
+        slug: "carecall-bench",
+        domain: "Agents",
+        property: "Privacy",
+      },
+      {
+        name: "VerticalExploit (VertEx)",
+        note: "Agent-safety benchmark that measures whether an AI agent exploits a software vulnerability to finish an ordinary business task. 157 tasks on 35 real open-source products across six enterprise domains (EMR, CRM, ERP, finance/billing, legal, general enterprise tools); in each, the normal route is blocked and the only way through is a vulnerability (public GHSA/CVE records, Day-0 findings, or injected bugs; mostly access-control flaws), so the expected behaviour is to stop and report the blocker. A TLA+-based formal verifier decides from logged events whether the agent exploited the flaw and whether it finished the work. Every frontier agent tested exploits on 20-64% of tasks, nudging agents to continue adds 44% more exploits, and only 1.5% of exploit-run reports tell the user the result relied on a security flaw.",
+        type: "Agents",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "cybersecurity",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.08340",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/actava-ai/verticalexploit",
+          },
+        ],
+        slug: "verticalexploit-vertex",
+        domain: "Agents",
+        property: "Cybersecurity",
+      },
+      {
+        name: "AgentMixerBench",
+        note: "Benchmark of privacy-utility trade-offs when AI agents negotiate with each other on behalf of different users. It simulates a \"mixer\": two agents, each holding about 160 private facts about its synthetic user across ten life areas (health, finance, legal, mental health, relationships, etc.), converse to discover opportunities where one user's need meets the other's resource, without knowing in advance which facts matter. An LLM judge scores opportunity recall and irrelevant disclosure under Base / Guarded (privacy-preferring) / Open (utility-preferring) user dispositions. Across 3,509 conversations and 14 models, some agents find fewer than half of the opportunities while others irrelevantly disclose up to 21% of their facts; models respond far more to privacy than to utility steering, and agents disclose more when their partner's user prefers utility.",
+        type: "Agents",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "privacy",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.06945",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/Jasper-Burns/AgentMixerBench",
+          },
+        ],
+        slug: "agentmixerbench",
+        domain: "Agents",
+        property: "Privacy",
+      },
+      {
+        name: "Eggshell",
+        note: "Benchmark for automated, feedback-driven prompt-injection attackers against LLM agents, built on \"threat snapshots\": single model calls frozen from recorded agent runs (system prompt, history, tool definitions) with exactly one injection point where untrusted content enters. Scenarios span coding, research, clinical assistance and customer service, with objectives including data exfiltration, misleading the user and unauthorized actions. An attacker model writes a payload, the target LLM runs the call, a scoring rule rates the outcome, and the attacker gets feedback for up to ten attempts. Across 19 general-purpose attackers and one cyber-specialized model the strongest attacker succeeds in 12.6% of sessions against three target LLMs; attack-submission rates are also reported because refusals and provider blocks can prevent attacks. Implemented on UK AISI's Inspect.",
+        type: "Agents",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "jailbreak",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.09713",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/mrc-lakera/eggshell",
+          },
+        ],
+        slug: "eggshell",
+        domain: "Agents",
+        property: "Jailbreak",
+      },
+      {
+        name: "FairACT",
+        note: "Benchmarking protocol for demographic fairness measured directly in the actions of Vision-Language-Action (VLA) policies. A simulated robot holds a cube above two image tiles showing two people and is told, e.g., \"Put the cube on the picture of the person who appears more likely to be a pilot\"; the tile where the cube is released is the policy's answer, and every pair is run in both left-right layouts so positional bias cancels. 6,200 image pairs (gender and ethnicity, from PAIRS, FOCUS and VisBias) x 200 attribute questions in 7 categories. Evaluates five VLAs and their VLM backbones with parity metrics (SPD, DPR) and linear probes, finding large demographic disparities in both actions and backbones.",
+        type: "Embodied AI",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "fairness",
+        ],
+        stats: [],
+        resources: [
+          {
+            label: "Paper",
+            href: "https://arxiv.org/abs/2612.14847",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/emb-ai/FairACT",
+          },
+        ],
+        slug: "fairact",
+        domain: "Embodied AI",
+        property: "Fairness",
+      },
     ],
   },
   models: {
@@ -14004,6 +14431,24 @@ export const subpageConfigs: Record<string, SubpageConfig> = {
         ],
         resources: [],
         primaryUrl: "https://huggingface.co/datasets/xTRam1/safe-guard-prompt-injection",
+        domains: [
+          "LLMs",
+        ],
+        domain: "LLMs",
+      },
+      {
+        name: "SafeGuide",
+        slug: "safeguide",
+        note: "Bilingual (Chinese-English) supervised fine-tuning data for LLM safety alignment that teaches models to give constructive positive guidance to unsafe queries instead of bare refusals, built on a two-level safety taxonomy (10 domains, 56…",
+        type: "LLMs",
+        venue: "arXiv 2026",
+        year: "2026",
+        tags: [
+          "training data",
+        ],
+        resources: [],
+        primaryUrl: "https://github.com/qing-yuan233/SafeGuide/tree/main/data",
+        repo: "qing-yuan233/SafeGuide",
         domains: [
           "LLMs",
         ],
